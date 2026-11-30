@@ -1,0 +1,4980 @@
+{
+  "DELETE /contracts/{item_id}": {
+    "status": 204
+  },
+  "DELETE /counterparties/{item_id}": {
+    "status": 204
+  },
+  "DELETE /deals/{item_id}": {
+    "status": 204
+  },
+  "DELETE /demo": {
+    "status": 204
+  },
+  "DELETE /documents/{item_id}": {
+    "status": 204
+  },
+  "DELETE /estimates/{estimate_id}": {
+    "status": 204
+  },
+  "DELETE /pipelines/{pipeline_id}": {
+    "status": 204
+  },
+  "DELETE /plan-items/{item_id}": {
+    "status": 204
+  },
+  "DELETE /proj-docs/{doc_id}": {
+    "status": 204
+  },
+  "DELETE /projects/{project_id}/customer-link": {
+    "status": 204
+  },
+  "DELETE /purchases/{item_id}": {
+    "status": 204
+  },
+  "DELETE /reports/{report_id}": {
+    "status": 204
+  },
+  "DELETE /site-tasks/{task_id}": {
+    "status": 204
+  },
+  "DELETE /stages/{stage_id}": {
+    "status": 204
+  },
+  "DELETE /telegram/link": {
+    "status": 204
+  },
+  "DELETE /work-stages/{stage_id}": {
+    "status": 204
+  },
+  "GET /ai/status": {
+    "status": 200,
+    "response": {
+      "enabled": false,
+      "limit": 30,
+      "left": 30
+    }
+  },
+  "GET /analytics/funnel": {
+    "status": 200,
+    "response": {
+      "pipeline_id": 1,
+      "stages": [
+        {
+          "id": 1,
+          "name": "Заявка",
+          "kind": "open",
+          "count": 0,
+          "sum": 0.0,
+          "reached": 1,
+          "conversion_prev": null,
+          "avg_days": 0.0
+        },
+        {
+          "id": 2,
+          "name": "Замер или осмотр",
+          "kind": "open",
+          "count": 1,
+          "sum": 3060000.0,
+          "reached": 1,
+          "conversion_prev": 100,
+          "avg_days": 0.0
+        },
+        {
+          "id": 3,
+          "name": "Смета и КП",
+          "kind": "open",
+          "count": 0,
+          "sum": 0.0,
+          "reached": 0,
+          "conversion_prev": 0,
+          "avg_days": null
+        },
+        {
+          "id": 4,
+          "name": "Договор подписан",
+          "kind": "open",
+          "count": 0,
+          "sum": 0.0,
+          "reached": 0,
+          "conversion_prev": null,
+          "avg_days": null
+        },
+        {
+          "id": 5,
+          "name": "Объект в работе",
+          "kind": "open",
+          "count": 0,
+          "sum": 0.0,
+          "reached": 0,
+          "conversion_prev": null,
+          "avg_days": null
+        },
+        {
+          "id": 6,
+          "name": "Сдача",
+          "kind": "open",
+          "count": 0,
+          "sum": 0.0,
+          "reached": 0,
+          "conversion_prev": null,
+          "avg_days": null
+        },
+        {
+          "id": 7,
+          "name": "Оплачено",
+          "kind": "won",
+          "count": 0,
+          "sum": 0.0,
+          "reached": 0,
+          "conversion_prev": null,
+          "avg_days": null
+        }
+      ],
+      "lost": {
+        "count": 0,
+        "sum": 0.0
+      },
+      "totals": {
+        "deals": 1,
+        "open": 1,
+        "open_sum": 3060000.0,
+        "won": 0,
+        "won_sum": 0.0,
+        "lost": 0,
+        "win_rate": null,
+        "avg_cycle_days": null,
+        "overall_conversion": 0
+      }
+    },
+    "query": {
+      "days": 90
+    }
+  },
+  "GET /analytics/goal": {
+    "status": 200,
+    "response": {
+      "month": "2026-11",
+      "amount": 10000000.0,
+      "won_sum": 0.0,
+      "won_count": 0,
+      "progress": 0
+    },
+    "query": {
+      "month": "2026-11"
+    }
+  },
+  "GET /audit": {
+    "status": 200,
+    "response": [
+      {
+        "id": 62,
+        "created_at": "2026-01-15T10:30:00",
+        "user": "Иван Петров",
+        "user_id": 1,
+        "action": "restore",
+        "entity": "deal",
+        "entity_id": 1,
+        "summary": "Сделка «Дом 120 м² для Анны Смирновой» восстановлен(а) из корзины",
+        "details": {}
+      },
+      {
+        "id": 61,
+        "created_at": "2026-01-15T10:30:00",
+        "user": "Иван Петров",
+        "user_id": 1,
+        "action": "delete",
+        "entity": "contact",
+        "entity_id": 1,
+        "summary": "Контакт «ООО Кирпичный завод» удалён(а) в корзину",
+        "details": {}
+      },
+      {
+        "id": 60,
+        "created_at": "2026-01-15T10:30:00",
+        "user": "Иван Петров",
+        "user_id": 1,
+        "action": "delete",
+        "entity": "contract",
+        "entity_id": 1,
+        "summary": "Договор «Договор поставки кирпича» удалён(а) в корзину",
+        "details": {}
+      },
+      {
+        "id": 59,
+        "created_at": "2026-01-15T10:30:00",
+        "user": "Иван Петров",
+        "user_id": 1,
+        "action": "delete",
+        "entity": "document",
+        "entity_id": 2,
+        "summary": "Документ «Чек: цемент» удалён(а) в корзину",
+        "details": {}
+      },
+      {
+        "id": 58,
+        "created_at": "2026-01-15T10:30:00",
+        "user": "Иван Петров",
+        "user_id": 1,
+        "action": "delete",
+        "entity": "purchase",
+        "entity_id": 1,
+        "summary": "Закупка «Арматура А500, 12 мм» удалён(а) в корзину",
+        "details": {}
+      }
+    ],
+    "x_total_count": 62,
+    "query": {
+      "limit": 5
+    }
+  },
+  "GET /auth/config": {
+    "status": 200,
+    "response": {
+      "email_reset": false
+    }
+  },
+  "GET /auth/me": {
+    "status": 200,
+    "response": {
+      "id": 1,
+      "email": "owner@example.com",
+      "name": "Иван Петров",
+      "role": "owner",
+      "organization_id": 1,
+      "plan": "start",
+      "can": [
+        "ai.use",
+        "analytics.read",
+        "audit.read",
+        "budget.write",
+        "camera.read",
+        "camera.write",
+        "chat.read",
+        "chat.write",
+        "contacts.write",
+        "contracts.write",
+        "deals.write",
+        "demo.manage",
+        "documents.write",
+        "estimates.approve",
+        "estimates.read",
+        "estimates.write",
+        "feed.read",
+        "finance.read",
+        "finance.write",
+        "goal.write",
+        "inspections.perform",
+        "inspections.read",
+        "inspections.request",
+        "leads.manage",
+        "materials.issue",
+        "materials.read",
+        "materials.request",
+        "materials.write",
+        "money.read",
+        "money.write",
+        "payroll.read",
+        "payroll.write",
+        "pdocs.read",
+        "pdocs.write",
+        "pipelines.admin",
+        "portfolio.read",
+        "projects.write",
+        "purchases.write",
+        "reports.read",
+        "reports.write",
+        "settings.manage",
+        "sitetasks.read",
+        "sitetasks.write",
+        "stages.read",
+        "stages.write",
+        "tasks.review",
+        "team.manage",
+        "timesheet.read",
+        "timesheet.write",
+        "trash.manage"
+      ]
+    }
+  },
+  "GET /company": {
+    "status": 200,
+    "response": {
+      "name": "ДомоСтрой",
+      "phone": "+7 343 000-00-00",
+      "email": "info@domostroy.example",
+      "details": "ООО «ДомоСтрой», ИНН 6670000000"
+    }
+  },
+  "GET /contracts": {
+    "status": 200,
+    "response": [
+      {
+        "title": "Договор поставки кирпича",
+        "counterparty_id": 1,
+        "amount": 480000.0,
+        "status": "signed",
+        "due_date": "2026-06-30",
+        "id": 1,
+        "project_id": 1
+      }
+    ],
+    "x_total_count": 1,
+    "query": {
+      "project_id": 1
+    }
+  },
+  "GET /contracts/{contract_id}": {
+    "status": 200,
+    "response": {
+      "title": "Договор поставки кирпича",
+      "counterparty_id": 1,
+      "amount": 480000.0,
+      "status": "signed",
+      "due_date": "2026-06-30",
+      "id": 1,
+      "project_id": 1
+    }
+  },
+  "GET /counterparties": {
+    "status": 200,
+    "response": [
+      {
+        "name": "ООО Кирпичный завод",
+        "kind": "supplier",
+        "inn": "6670000001",
+        "phone": "+7 343 000-00-01",
+        "email": "",
+        "id": 1
+      }
+    ],
+    "x_total_count": 1,
+    "query": {
+      "q": "кирпич",
+      "limit": 50
+    }
+  },
+  "GET /counterparties/{counterparty_id}": {
+    "status": 200,
+    "response": {
+      "name": "ООО Кирпичный завод",
+      "kind": "supplier",
+      "inn": "6670000001",
+      "phone": "+7 343 000-00-01",
+      "email": "",
+      "id": 1
+    }
+  },
+  "GET /counterparties/{counterparty_id}/overview": {
+    "status": 200,
+    "response": {
+      "counterparty": {
+        "name": "ООО Кирпичный завод",
+        "kind": "supplier",
+        "inn": "6670000001",
+        "phone": "+7 343 000-00-01",
+        "email": "zakaz@kirpich.example",
+        "id": 1
+      },
+      "deals": [],
+      "contracts": [
+        {
+          "id": 1,
+          "title": "Договор поставки кирпича",
+          "amount": 480000.0,
+          "status": "closed",
+          "project": "Дом на Лесной"
+        }
+      ],
+      "documents": [
+        {
+          "id": 1,
+          "title": "Счёт на кирпич № 17",
+          "doc_type": "invoice",
+          "status": "signed",
+          "project_id": 1
+        }
+      ],
+      "payments": [
+        {
+          "id": 1,
+          "pay_date": "2026-01-12",
+          "amount": 42000.0,
+          "direction": "out",
+          "purpose": "Оплата по счету № 17 за кирпич"
+        }
+      ],
+      "totals": {
+        "deals_sum": 0.0,
+        "contracts_sum": 480000.0,
+        "paid_out": 42000.0,
+        "paid_in": 0.0
+      }
+    }
+  },
+  "GET /dashboard": {
+    "status": 200,
+    "response": [
+      {
+        "project_id": 1,
+        "name": "Дом на Лесной",
+        "address": "Екатеринбург, ул. Лесная, 5",
+        "status": "in_progress",
+        "documents": 2,
+        "in_review": 0,
+        "overdue": 0,
+        "purchases_open": 1,
+        "contracts": 1
+      },
+      {
+        "project_id": 2,
+        "name": "Баня на участке",
+        "address": "",
+        "status": "planning",
+        "documents": 0,
+        "in_review": 0,
+        "overdue": 0,
+        "purchases_open": 0,
+        "contracts": 0
+      }
+    ]
+  },
+  "GET /deals": {
+    "status": 200,
+    "response": [
+      {
+        "id": 1,
+        "pipeline_id": 1,
+        "stage_id": 1,
+        "title": "Дом 120 м² для Анны Смирновой",
+        "counterparty_id": 2,
+        "amount": 6500000.0,
+        "responsible_id": 1,
+        "due_date": null,
+        "address": "Сысерть",
+        "project_id": null,
+        "is_demo": false,
+        "unsorted": false,
+        "source": "manual",
+        "state": "open",
+        "created_at": "2026-01-15T10:30:00"
+      }
+    ],
+    "x_total_count": 1,
+    "query": {
+      "pipeline_id": 1
+    }
+  },
+  "GET /deals/{deal_id}": {
+    "status": 200,
+    "response": {
+      "id": 1,
+      "pipeline_id": 1,
+      "stage_id": 1,
+      "title": "Дом 120 м² для Анны Смирновой",
+      "counterparty_id": 2,
+      "amount": 6500000.0,
+      "responsible_id": 1,
+      "due_date": null,
+      "address": "Сысерть",
+      "project_id": null,
+      "is_demo": false,
+      "unsorted": false,
+      "source": "manual",
+      "state": "open",
+      "created_at": "2026-01-15T10:30:00",
+      "events": [
+        {
+          "id": 1,
+          "user_id": 1,
+          "kind": "created",
+          "text": "Сделка создана на этапе «Заявка»",
+          "created_at": "2026-01-15T10:30:00"
+        }
+      ],
+      "todos": [],
+      "items": [],
+      "offer_note": "",
+      "offer_valid_until": null,
+      "offer_shared": false,
+      "offer_accepted_at": null
+    }
+  },
+  "GET /documents": {
+    "status": 200,
+    "response": [
+      {
+        "id": 1,
+        "project_id": 1,
+        "counterparty_id": 1,
+        "assignee_id": null,
+        "contract_id": null,
+        "title": "Счёт на кирпич № 17",
+        "created_by": 1,
+        "number": "17",
+        "amount": 42000.0,
+        "paid_amount": 0.0,
+        "pay_status": "unpaid",
+        "doc_type": "invoice",
+        "category": "",
+        "status": "draft",
+        "due_date": null,
+        "version": 1,
+        "overdue": false,
+        "created_at": "2026-01-15T10:30:00"
+      }
+    ],
+    "x_total_count": 1,
+    "query": {
+      "project_id": 1
+    }
+  },
+  "GET /documents/{document_id}": {
+    "status": 200,
+    "response": {
+      "id": 1,
+      "project_id": 1,
+      "counterparty_id": 1,
+      "assignee_id": null,
+      "contract_id": null,
+      "title": "Счёт на кирпич № 17",
+      "created_by": 1,
+      "number": "17",
+      "amount": 42000.0,
+      "paid_amount": 0.0,
+      "pay_status": "unpaid",
+      "doc_type": "invoice",
+      "category": "",
+      "status": "draft",
+      "due_date": null,
+      "version": 1,
+      "overdue": false,
+      "created_at": "2026-01-15T10:30:00",
+      "versions": [
+        {
+          "version": 1,
+          "filename": "schet-17.pdf",
+          "size": 13,
+          "uploaded_by": 1,
+          "created_at": "2026-01-15T10:30:00"
+        }
+      ],
+      "approvals": []
+    }
+  },
+  "GET /estimates/compare": {
+    "status": 200,
+    "response": {
+      "a": {
+        "id": 1,
+        "version": 1,
+        "status": "approved",
+        "total": 405460.0
+      },
+      "b": {
+        "id": 2,
+        "version": 2,
+        "status": "draft",
+        "total": 281105.0
+      },
+      "diff_total": -124355.0,
+      "diff_percent": -30.67,
+      "added": [
+        {
+          "section": "transport",
+          "title": "Доставка бетона",
+          "quantity": 5.0,
+          "unit": "рейс",
+          "price": 7000.0,
+          "sum": 35000.0
+        }
+      ],
+      "removed": [
+        {
+          "section": "work",
+          "title": "Монтаж опалубки",
+          "quantity": 1.0,
+          "unit": "компл",
+          "price": 180000.0,
+          "sum": 180000.0
+        }
+      ],
+      "changed": [
+        {
+          "section": "materials",
+          "title": "Бетон В25",
+          "before": {
+            "section": "materials",
+            "title": "Бетон В25",
+            "quantity": 40.0,
+            "unit": "м3",
+            "price": 5200.0,
+            "sum": 208000.0
+          },
+          "after": {
+            "section": "materials",
+            "title": "Бетон В25",
+            "quantity": 45.0,
+            "unit": "м3",
+            "price": 5200.0,
+            "sum": 234000.0
+          },
+          "diff": 26000.0
+        }
+      ],
+      "unchanged": 0
+    },
+    "query": {
+      "a": 1,
+      "b": 2
+    }
+  },
+  "GET /estimates/{estimate_id}": {
+    "status": 200,
+    "response": {
+      "id": 1,
+      "project_id": 1,
+      "title": "Коробка дома",
+      "version": 1,
+      "status": "draft",
+      "markup_pct": 10.0,
+      "discount_pct": 5.0,
+      "note": "",
+      "parent_id": null,
+      "created_by": "Иван Петров",
+      "approved_by": "",
+      "approved_at": null,
+      "created_at": "2026-01-15T10:30:00",
+      "items_count": 2,
+      "by_section": {
+        "materials": 208000.0,
+        "work": 180000.0,
+        "equipment": 0.0,
+        "transport": 0.0,
+        "subcontract": 0.0,
+        "other": 0.0
+      },
+      "subtotal": 388000.0,
+      "markup": 38800.0,
+      "discount": 21340.0,
+      "extra": 0.0,
+      "total": 405460.0,
+      "items": [
+        {
+          "id": 1,
+          "section": "materials",
+          "title": "Бетон В25",
+          "quantity": 40.0,
+          "unit": "м3",
+          "price": 5200.0,
+          "sum": 208000.0,
+          "material_id": 1
+        },
+        {
+          "id": 2,
+          "section": "work",
+          "title": "Монтаж опалубки",
+          "quantity": 1.0,
+          "unit": "компл",
+          "price": 180000.0,
+          "sum": 180000.0,
+          "material_id": null
+        }
+      ]
+    }
+  },
+  "GET /expenses/summary": {
+    "status": 200,
+    "response": {
+      "projects": [
+        {
+          "project_id": 1,
+          "name": "Дом на Лесной",
+          "total": 5400.0,
+          "count": 1,
+          "no_amount": 0,
+          "no_category": 0,
+          "by_category": {
+            "materials": 5400.0
+          }
+        }
+      ],
+      "total": 5400.0,
+      "unresolved": 0
+    }
+  },
+  "GET /health": {
+    "status": 200,
+    "response": {
+      "status": "ok",
+      "build": "dev"
+    }
+  },
+  "GET /home": {
+    "status": 200,
+    "response": {
+      "deals": {
+        "unsorted": 0,
+        "open": 1,
+        "open_sum": 3060000.0,
+        "created_month": 1
+      },
+      "funnel": [
+        {
+          "id": 1,
+          "name": "Заявка",
+          "kind": "open",
+          "count": 0,
+          "sum": 0.0
+        },
+        {
+          "id": 2,
+          "name": "Замер или осмотр",
+          "kind": "open",
+          "count": 1,
+          "sum": 3060000.0
+        },
+        {
+          "id": 3,
+          "name": "Смета и КП",
+          "kind": "open",
+          "count": 0,
+          "sum": 0.0
+        },
+        {
+          "id": 4,
+          "name": "Договор подписан",
+          "kind": "open",
+          "count": 0,
+          "sum": 0.0
+        },
+        {
+          "id": 5,
+          "name": "Объект в работе",
+          "kind": "open",
+          "count": 0,
+          "sum": 0.0
+        },
+        {
+          "id": 6,
+          "name": "Сдача",
+          "kind": "open",
+          "count": 0,
+          "sum": 0.0
+        },
+        {
+          "id": 7,
+          "name": "Оплачено",
+          "kind": "won",
+          "count": 0,
+          "sum": 0.0
+        }
+      ],
+      "pipeline_id": 1,
+      "goal": {
+        "month": "2026-10",
+        "amount": 0.0,
+        "won_sum": 0.0,
+        "won_count": 0,
+        "progress": null
+      },
+      "tasks": {
+        "overdue": 0,
+        "today": 0,
+        "total": 0,
+        "items": []
+      },
+      "documents": {
+        "to_approve": 0,
+        "in_review": 0,
+        "overdue": 0
+      },
+      "money": {
+        "out_month": 0.0,
+        "in_month": 0.0,
+        "unpaid_count": 0,
+        "unpaid_sum": 0.0
+      },
+      "recent": [
+        {
+          "deal_id": 1,
+          "deal": "Дом 120 м² для Анны Смирновой",
+          "kind": "note",
+          "text": "Ссылка на коммерческое предложение отключена",
+          "created_at": "2026-01-15T10:30:00"
+        },
+        {
+          "deal_id": 1,
+          "deal": "Дом 120 м² для Анны Смирновой",
+          "kind": "note",
+          "text": "Анна принял(а) коммерческое предложение по ссылке. Комментарий: Согласна, жду звонка",
+          "created_at": "2026-01-15T10:30:00"
+        },
+        {
+          "deal_id": 1,
+          "deal": "Дом 120 м² для Анны Смирновой",
+          "kind": "note",
+          "text": "Ссылка на коммерческое предложение создана",
+          "created_at": "2026-01-15T10:30:00"
+        },
+        {
+          "deal_id": 1,
+          "deal": "Дом 120 м² для Анны Смирновой",
+          "kind": "note",
+          "text": "Расчёт стоимости изменён: 0 → 3 060 000 ₽",
+          "created_at": "2026-01-15T10:30:00"
+        },
+        {
+          "deal_id": 1,
+          "deal": "Дом 120 м² для Анны Смирновой",
+          "kind": "note",
+          "text": "Клиент просит смету до пятницы",
+          "created_at": "2026-01-15T10:30:00"
+        },
+        {
+          "deal_id": 1,
+          "deal": "Дом 120 м² для Анны Смирновой",
+          "kind": "moved",
+          "text": "Этап: «Заявка» → «Замер или осмотр»",
+          "created_at": "2026-01-15T10:30:00"
+        },
+        {
+          "deal_id": 1,
+          "deal": "Дом 120 м² для Анны Смирновой",
+          "kind": "created",
+          "text": "Сделка создана на этапе «Заявка»",
+          "created_at": "2026-01-15T10:30:00"
+        }
+      ]
+    }
+  },
+  "GET /leads/settings": {
+    "status": 200,
+    "response": {
+      "key": "Xk2b9TqLw0pVnA7rYc3dEg",
+      "form_path": "/lead.html?k=Xk2b9TqLw0pVnA7rYc3dEg",
+      "form_url": "",
+      "iframe": "<iframe src=\"/lead.html?k=Xk2b9TqLw0pVnA7rYc3dEg\" width=\"100%\" height=\"460\" style=\"border:0\"></iframe>",
+      "telegram_url": ""
+    }
+  },
+  "GET /material-requests": {
+    "status": 200,
+    "response": [
+      {
+        "id": 1,
+        "project_id": 1,
+        "project_name": "Дом на Лесной",
+        "material_id": 1,
+        "item": "Цемент М500",
+        "quantity": 30.0,
+        "unit": "меш",
+        "issued": 0.0,
+        "remaining": 30.0,
+        "needed_by": "2026-04-01",
+        "reason": "Армопояс",
+        "status": "new",
+        "purchase_id": null,
+        "created_by": "Иван Петров",
+        "created_at": "2026-01-15T10:30:00",
+        "in_stock": 100.0,
+        "shortage": 0.0,
+        "overdue": true
+      }
+    ]
+  },
+  "GET /materials": {
+    "status": 200,
+    "response": [
+      {
+        "id": 1,
+        "name": "Цемент М500",
+        "unit": "меш",
+        "min_stock": 40.0,
+        "active": true,
+        "stock": 100.0,
+        "reserved": 0.0,
+        "available": 100.0,
+        "avg_price": 420.0,
+        "value": 42000.0,
+        "low": false
+      }
+    ]
+  },
+  "GET /materials/{material_id}/movements": {
+    "status": 200,
+    "response": [
+      {
+        "id": 1,
+        "kind": "in",
+        "quantity": 100.0,
+        "price": 420.0,
+        "amount": 42000.0,
+        "project_id": null,
+        "project_name": "",
+        "counterparty_id": null,
+        "doc_number": "Н-15",
+        "note": "",
+        "moved_on": "2026-10-28",
+        "created_by": "Иван Петров",
+        "request_id": null,
+        "purchase_id": null
+      }
+    ]
+  },
+  "GET /notifications": {
+    "status": 200,
+    "response": {
+      "items": [
+        {
+          "id": 3,
+          "project_id": 1,
+          "text": "Заказчик выполнил задачу по объекту «Дом на Лесной»: Выбрать плитку",
+          "link": "#/project/1/tasks",
+          "created_at": "2026-01-15T10:30:00",
+          "read": false
+        },
+        {
+          "id": 1,
+          "project_id": 1,
+          "text": "Анна (заказчик) написал по объекту «Дом на Лесной»: Можно сдвинуть окна левее?",
+          "link": "#/project/1/tasks",
+          "created_at": "2026-01-15T10:30:00",
+          "read": false
+        }
+      ],
+      "unread": 2
+    },
+    "query": {
+      "unread": "true",
+      "limit": 20
+    }
+  },
+  "GET /payments": {
+    "status": 200,
+    "response": [
+      {
+        "id": 2,
+        "project_id": null,
+        "counterparty_id": null,
+        "document_id": null,
+        "match": "",
+        "pay_date": "2026-01-13",
+        "amount": 9999.0,
+        "direction": "out",
+        "purpose": "Хозяйственные расходы",
+        "party_name": "ИП Неизвестный",
+        "party_inn": "6600000777",
+        "doc_number": "602"
+      },
+      {
+        "id": 1,
+        "project_id": 1,
+        "counterparty_id": 1,
+        "document_id": 1,
+        "match": "auto",
+        "pay_date": "2026-01-12",
+        "amount": 42000.0,
+        "direction": "out",
+        "purpose": "Оплата по счету № 17 за кирпич",
+        "party_name": "ООО Кирпичный завод",
+        "party_inn": "6670000001",
+        "doc_number": "601"
+      }
+    ],
+    "x_total_count": 2
+  },
+  "GET /pipelines": {
+    "status": 200,
+    "response": [
+      {
+        "id": 1,
+        "name": "Продажи",
+        "position": 0,
+        "stages": [
+          {
+            "id": 1,
+            "name": "Заявка",
+            "position": 0,
+            "kind": "open",
+            "automations": []
+          },
+          {
+            "id": 2,
+            "name": "Замер или осмотр",
+            "position": 1,
+            "kind": "open",
+            "automations": []
+          },
+          {
+            "id": 3,
+            "name": "Смета и КП",
+            "position": 2,
+            "kind": "open",
+            "automations": []
+          },
+          {
+            "id": 4,
+            "name": "Договор подписан",
+            "position": 3,
+            "kind": "open",
+            "automations": [
+              {
+                "id": 1,
+                "action": "create_project",
+                "params": {}
+              },
+              {
+                "id": 2,
+                "action": "create_tasks",
+                "params": {
+                  "tasks": [
+                    {
+                      "title": "Собрать пакет документов по объекту",
+                      "assignee": "responsible",
+                      "days": 2
+                    },
+                    {
+                      "title": "Составить список закупок",
+                      "assignee": "responsible",
+                      "days": 3
+                    }
+                  ]
+                }
+              },
+              {
+                "id": 3,
+                "action": "notify",
+                "params": {
+                  "text": "Договор подписан: {deal}, {amount} ₽"
+                }
+              }
+            ]
+          },
+          {
+            "id": 5,
+            "name": "Объект в работе",
+            "position": 4,
+            "kind": "open",
+            "automations": []
+          },
+          {
+            "id": 6,
+            "name": "Сдача",
+            "position": 5,
+            "kind": "open",
+            "automations": []
+          },
+          {
+            "id": 7,
+            "name": "Оплачено",
+            "position": 6,
+            "kind": "won",
+            "automations": []
+          },
+          {
+            "id": 8,
+            "name": "Отказ",
+            "position": 7,
+            "kind": "lost",
+            "automations": []
+          }
+        ]
+      }
+    ]
+  },
+  "GET /portfolio": {
+    "status": 200,
+    "response": {
+      "kpi": {
+        "projects_total": 2,
+        "projects_active": 2,
+        "projects_finishing": 1,
+        "projects_overdue": 0,
+        "tasks_today": 0,
+        "tasks_overdue": 0,
+        "tasks_in_review": 0,
+        "purchases_open": 2,
+        "requests_open": 1,
+        "low_stock": 0,
+        "money": {
+          "contracts_total": 4500000.0,
+          "received": 1000000.0,
+          "expected": 3500000.0,
+          "overdue": 350000.0,
+          "expenses": 184000.0,
+          "forecast_expenses": 388000.0,
+          "purchases_open_amount": 175000.0
+        }
+      },
+      "projects": [
+        {
+          "id": 1,
+          "name": "Дом на Лесной",
+          "address": "Екатеринбург, ул. Лесная, 5",
+          "status": "in_progress",
+          "customer": "",
+          "manager": "",
+          "foreman": "",
+          "current_stage": "Все этапы завершены",
+          "progress": 100,
+          "planned_end": "2026-03-21",
+          "forecast_end": "2026-03-21",
+          "deviation_days": 0,
+          "overdue_stages": 0,
+          "open_tasks": 3,
+          "overdue_tasks": 0,
+          "tasks_in_review": 0,
+          "open_remarks": 0,
+          "waiting_inspection": true,
+          "finance": {
+            "contract_value": 4500000.0,
+            "received": 1000000.0,
+            "receivable": 3500000.0,
+            "overdue_amount": 350000.0,
+            "budget_total": 388000.0,
+            "fact_total": 184000.0,
+            "forecast_total": 388000.0,
+            "used_percent": 47,
+            "forecast_margin": 4112000.0,
+            "forecast_margin_percent": 91.4,
+            "over_budget": false
+          },
+          "problems": [
+            "Этап ждёт приёмки",
+            "Просрочены платежи заказчика: 350 000 ₽"
+          ],
+          "attention": 2,
+          "is_overdue": false
+        },
+        {
+          "id": 2,
+          "name": "Баня на участке",
+          "address": "",
+          "status": "planning",
+          "customer": "",
+          "manager": "",
+          "foreman": "",
+          "current_stage": "Фундамент",
+          "progress": 0,
+          "planned_end": "2027-03-09",
+          "forecast_end": "2027-03-09",
+          "deviation_days": 0,
+          "overdue_stages": 0,
+          "open_tasks": 0,
+          "overdue_tasks": 0,
+          "tasks_in_review": 0,
+          "open_remarks": 0,
+          "waiting_inspection": false,
+          "finance": {
+            "contract_value": 0.0,
+            "received": 0.0,
+            "receivable": 0.0,
+            "overdue_amount": 0.0,
+            "budget_total": 0.0,
+            "fact_total": 0.0,
+            "forecast_total": 0.0,
+            "used_percent": null,
+            "forecast_margin": null,
+            "forecast_margin_percent": null,
+            "over_budget": false
+          },
+          "problems": [],
+          "attention": 0,
+          "is_overdue": false
+        }
+      ]
+    }
+  },
+  "GET /portfolio/workload": {
+    "status": 200,
+    "response": [
+      {
+        "user_id": 2,
+        "name": "Пётр Сидоров",
+        "role": "foreman",
+        "open_tasks": 1,
+        "overdue_tasks": 0,
+        "in_review": 0,
+        "projects": 1
+      },
+      {
+        "user_id": 1,
+        "name": "Иван Петров",
+        "role": "owner",
+        "open_tasks": 0,
+        "overdue_tasks": 0,
+        "in_review": 0,
+        "projects": 0
+      }
+    ]
+  },
+  "GET /projects": {
+    "status": 200,
+    "response": [
+      {
+        "name": "Дом на Лесной",
+        "address": "Екатеринбург, ул. Лесная, 5",
+        "status": "in_progress",
+        "start_date": "2026-03-01",
+        "end_date": null,
+        "contract_value": 0.0,
+        "manager_id": null,
+        "foreman_id": null,
+        "id": 1,
+        "is_demo": false
+      }
+    ]
+  },
+  "GET /projects/{project_id}": {
+    "status": 200,
+    "response": {
+      "name": "Дом на Лесной",
+      "address": "Екатеринбург, ул. Лесная, 5",
+      "status": "in_progress",
+      "start_date": "2026-03-01",
+      "end_date": null,
+      "contract_value": 0.0,
+      "manager_id": null,
+      "foreman_id": null,
+      "id": 1,
+      "is_demo": false
+    }
+  },
+  "GET /projects/{project_id}/activity": {
+    "status": 200,
+    "response": [
+      {
+        "id": 16,
+        "kind": "doc",
+        "text": "Новая версия 2: Раздел КР, фундаментная плита",
+        "actor": "Иван Петров",
+        "created_at": "2026-01-15T10:30:00"
+      },
+      {
+        "id": 15,
+        "kind": "doc",
+        "text": "Передано в работу: Раздел КР, фундаментная плита",
+        "actor": "Иван Петров",
+        "created_at": "2026-01-15T10:30:00"
+      },
+      {
+        "id": 14,
+        "kind": "doc",
+        "text": "Виза «Заказчик» подписана: Раздел КР, фундаментная плита",
+        "actor": "Анна",
+        "created_at": "2026-01-15T10:30:00"
+      },
+      {
+        "id": 13,
+        "kind": "doc",
+        "text": "Виза «Главный инженер» подписана: Раздел КР, фундаментная плита",
+        "actor": "Иван Петров",
+        "created_at": "2026-01-15T10:30:00"
+      },
+      {
+        "id": 12,
+        "kind": "doc",
+        "text": "Документ на визировании: Раздел КР, фундаментная плита",
+        "actor": "Иван Петров",
+        "created_at": "2026-01-15T10:30:00"
+      },
+      {
+        "id": 11,
+        "kind": "report",
+        "text": "Добавлено фото: Армирование плиты",
+        "actor": "Иван Петров",
+        "created_at": "2026-01-15T10:30:00"
+      },
+      {
+        "id": 10,
+        "kind": "task",
+        "text": "Заказчик выполнил: Выбрать плитку",
+        "actor": "Заказчик",
+        "created_at": "2026-01-15T10:30:00"
+      },
+      {
+        "id": 9,
+        "kind": "task",
+        "text": "Задача: Выбрать плитку",
+        "actor": "Иван Петров",
+        "created_at": "2026-01-15T10:30:00"
+      },
+      {
+        "id": 8,
+        "kind": "task",
+        "text": "Просьба от заказчика: Можно сдвинуть окна левее?",
+        "actor": "Анна",
+        "created_at": "2026-01-15T10:30:00"
+      },
+      {
+        "id": 7,
+        "kind": "task",
+        "text": "Задача «Согласовать цвет кровли»: выполнена",
+        "actor": "Иван Петров",
+        "created_at": "2026-01-15T10:30:00"
+      },
+      {
+        "id": 6,
+        "kind": "task",
+        "text": "Предписание: Укрепить опалубку",
+        "actor": "Иван Петров",
+        "created_at": "2026-01-15T10:30:00"
+      },
+      {
+        "id": 5,
+        "kind": "task",
+        "text": "Задача: Согласовать цвет кровли",
+        "actor": "Иван Петров",
+        "created_at": "2026-01-15T10:30:00"
+      },
+      {
+        "id": 3,
+        "kind": "stage",
+        "text": "Этап «Фундамент»: готовность 40% → 100%. Этап завершён.",
+        "actor": "Иван Петров",
+        "created_at": "2026-01-15T10:30:00"
+      },
+      {
+        "id": 2,
+        "kind": "stage",
+        "text": "Добавлен этап «Фундамент»",
+        "actor": "Иван Петров",
+        "created_at": "2026-01-15T10:30:00"
+      }
+    ]
+  },
+  "GET /projects/{project_id}/camera": {
+    "status": 200,
+    "response": {
+      "url": "https://cam.example.ru/live/123",
+      "label": "Въезд на участок",
+      "public": true
+    }
+  },
+  "GET /projects/{project_id}/chat": {
+    "status": 200,
+    "response": {
+      "messages": [
+        {
+          "id": 1,
+          "side": "staff",
+          "author": "Иван Петров",
+          "body": "Завтра привезём арматуру, будьте на объекте с 9 утра",
+          "created_at": "2026-01-15T10:30:00"
+        },
+        {
+          "id": 2,
+          "side": "customer",
+          "author": "Анна",
+          "body": "Хорошо, буду к девяти",
+          "created_at": "2026-01-15T10:30:00"
+        }
+      ],
+      "last_seen_id": 0,
+      "unread": 1
+    }
+  },
+  "GET /projects/{project_id}/estimates": {
+    "status": 200,
+    "response": [
+      {
+        "id": 1,
+        "project_id": 1,
+        "title": "Коробка дома",
+        "version": 1,
+        "status": "draft",
+        "markup_pct": 10.0,
+        "discount_pct": 5.0,
+        "note": "",
+        "parent_id": null,
+        "created_by": "Иван Петров",
+        "approved_by": "",
+        "approved_at": null,
+        "created_at": "2026-01-15T10:30:00",
+        "items_count": 2,
+        "by_section": {
+          "materials": 208000.0,
+          "work": 180000.0,
+          "equipment": 0.0,
+          "transport": 0.0,
+          "subcontract": 0.0,
+          "other": 0.0
+        },
+        "subtotal": 388000.0,
+        "markup": 38800.0,
+        "discount": 21340.0,
+        "extra": 0.0,
+        "total": 405460.0
+      }
+    ]
+  },
+  "GET /projects/{project_id}/finance": {
+    "status": 200,
+    "response": {
+      "project": {
+        "id": 1,
+        "name": "Дом на Лесной",
+        "contract_value": 4500000.0
+      },
+      "revenue": {
+        "contract_value": 4500000.0,
+        "received": 1000000.0,
+        "receivable": 3500000.0,
+        "overdue_amount": 350000.0,
+        "overdue_count": 1,
+        "scheduled_total": 1350000.0,
+        "next_payment": {
+          "id": 1,
+          "title": "Аванс 30%",
+          "due_date": "2026-03-10",
+          "amount": 1350000.0,
+          "received": 1000000.0,
+          "remaining": 350000.0,
+          "status": "overdue",
+          "received_on": "2026-10-28",
+          "note": "По счёту 1"
+        },
+        "bank_in": 0.0
+      },
+      "budget": {
+        "planned_total": 2900000.0,
+        "fact_total": 184000.0,
+        "forecast_total": 2900000.0,
+        "remaining": 2716000.0,
+        "deviation": 0.0,
+        "used_percent": 6,
+        "over_budget": false,
+        "lines": [
+          {
+            "category": "materials",
+            "planned": 2000000.0,
+            "fact": 180400.0,
+            "committed": 0.0,
+            "forecast": 2000000.0,
+            "over": false
+          },
+          {
+            "category": "labor",
+            "planned": 900000.0,
+            "fact": 3600.0,
+            "committed": 0.0,
+            "forecast": 900000.0,
+            "over": false
+          },
+          {
+            "category": "subcontract",
+            "planned": 0.0,
+            "fact": 0.0,
+            "committed": 0.0,
+            "forecast": 0.0,
+            "over": false
+          },
+          {
+            "category": "equipment",
+            "planned": 0.0,
+            "fact": 0.0,
+            "committed": 0.0,
+            "forecast": 0.0,
+            "over": false
+          },
+          {
+            "category": "transport",
+            "planned": 0.0,
+            "fact": 0.0,
+            "committed": 0.0,
+            "forecast": 0.0,
+            "over": false
+          },
+          {
+            "category": "other",
+            "planned": 0.0,
+            "fact": 0.0,
+            "committed": 0.0,
+            "forecast": 0.0,
+            "over": false
+          }
+        ]
+      },
+      "result": {
+        "planned_margin": 1600000.0,
+        "forecast_margin": 1600000.0,
+        "forecast_margin_percent": 35.6
+      },
+      "sources": {
+        "receipts": 5400.0,
+        "purchases": 175000.0,
+        "labor": 3600.0,
+        "bank_out": 51999.0
+      },
+      "alerts": [
+        "Просрочены платежи заказчика: 350 000 ₽"
+      ],
+      "plan": [
+        {
+          "id": 1,
+          "title": "Аванс 30%",
+          "due_date": "2026-03-10",
+          "amount": 1350000.0,
+          "received": 1000000.0,
+          "remaining": 350000.0,
+          "status": "overdue",
+          "received_on": "2026-10-28",
+          "note": "По счёту 1"
+        }
+      ]
+    }
+  },
+  "GET /projects/{project_id}/inspections": {
+    "status": 200,
+    "response": [
+      {
+        "id": 1,
+        "project_id": 1,
+        "stage_id": 7,
+        "stage_name": "Фундамент",
+        "status": "requested",
+        "requested_by": "Иван Петров",
+        "inspector": "",
+        "scheduled_date": null,
+        "inspected_at": null,
+        "notes": "Плита готова",
+        "fix_by": null,
+        "previous_id": null,
+        "created_at": "2026-01-15T10:30:00",
+        "remarks": [],
+        "all_fixed": false
+      }
+    ]
+  },
+  "GET /projects/{project_id}/material-requests": {
+    "status": 200,
+    "response": [
+      {
+        "id": 1,
+        "project_id": 1,
+        "project_name": "Дом на Лесной",
+        "material_id": 1,
+        "item": "Цемент М500",
+        "quantity": 30.0,
+        "unit": "меш",
+        "issued": 0.0,
+        "remaining": 30.0,
+        "needed_by": "2026-04-01",
+        "reason": "Армопояс",
+        "status": "new",
+        "purchase_id": null,
+        "created_by": "Иван Петров",
+        "created_at": "2026-01-15T10:30:00",
+        "in_stock": 100.0,
+        "shortage": 0.0,
+        "overdue": true
+      }
+    ]
+  },
+  "GET /projects/{project_id}/materials": {
+    "status": 200,
+    "response": {
+      "items": [
+        {
+          "material_id": 1,
+          "name": "Цемент М500",
+          "unit": "меш",
+          "issued": 40.0,
+          "cost": 16800.0,
+          "planned": null,
+          "over_plan": false
+        }
+      ],
+      "total_cost": 16800.0,
+      "open_requests": 1
+    }
+  },
+  "GET /projects/{project_id}/proj-docs": {
+    "status": 200,
+    "response": [
+      {
+        "id": 1,
+        "project_id": 1,
+        "title": "Раздел КР, фундаментная плита",
+        "section": "КР",
+        "filename": "kr.pdf",
+        "version": 1,
+        "status": "on_review",
+        "created_by": "Иван Петров",
+        "created_at": "2026-01-15T10:30:00",
+        "released_at": null,
+        "released_by": "",
+        "url": "/proj-docs/1/file",
+        "active_visa_id": 1,
+        "visas": [
+          {
+            "id": 1,
+            "label": "Главный инженер",
+            "side": "staff",
+            "decision": "pending",
+            "comment": "",
+            "decided_by": "",
+            "decided_at": null,
+            "user_id": null
+          },
+          {
+            "id": 2,
+            "label": "Заказчик",
+            "side": "customer",
+            "decision": "pending",
+            "comment": "",
+            "decided_by": "",
+            "decided_at": null,
+            "user_id": null
+          }
+        ]
+      }
+    ]
+  },
+  "GET /projects/{project_id}/reports": {
+    "status": 200,
+    "response": [
+      {
+        "id": 1,
+        "stage_id": 7,
+        "kind": "photo",
+        "caption": "Армирование плиты",
+        "author": "Иван Петров",
+        "created_at": "2026-01-15T10:30:00",
+        "url": "/reports/1/file"
+      }
+    ]
+  },
+  "GET /projects/{project_id}/site-tasks": {
+    "status": 200,
+    "response": [
+      {
+        "id": 1,
+        "kind": "task",
+        "side": "customer",
+        "source": "staff",
+        "title": "Согласовать цвет кровли",
+        "note": "",
+        "author": "Иван Петров",
+        "due_date": "2026-04-10",
+        "done": false,
+        "done_at": null,
+        "overdue": true,
+        "status": "new",
+        "priority": "normal",
+        "assignee_id": null,
+        "assignee_name": "",
+        "start_date": null,
+        "reason": "",
+        "requires_review": false,
+        "stage_id": null
+      },
+      {
+        "id": 2,
+        "kind": "order",
+        "side": "contractor",
+        "source": "staff",
+        "title": "Укрепить опалубку",
+        "note": "До заливки",
+        "author": "Иван Петров",
+        "due_date": null,
+        "done": false,
+        "done_at": null,
+        "overdue": false,
+        "status": "new",
+        "priority": "normal",
+        "assignee_id": null,
+        "assignee_name": "",
+        "start_date": null,
+        "reason": "",
+        "requires_review": false,
+        "stage_id": null
+      }
+    ]
+  },
+  "GET /projects/{project_id}/stages": {
+    "status": 200,
+    "response": {
+      "stages": [
+        {
+          "id": 7,
+          "project_id": 1,
+          "name": "Фундамент",
+          "start_date": "2026-03-01",
+          "end_date": "2026-03-21",
+          "percent": 40,
+          "status": "in_progress",
+          "overdue": true,
+          "note": "Залили плиту",
+          "delay_reason": "",
+          "delay_days": 221,
+          "forecast_end": "2026-11-09",
+          "blocked_by": null,
+          "accepted": false,
+          "accepted_at": null,
+          "inspection": null,
+          "depends_on_id": null,
+          "responsible_id": null,
+          "responsible_name": "",
+          "conflict": false,
+          "needs_reason": true
+        }
+      ],
+      "overall": 40,
+      "customer_token": null,
+      "planned_end": "2026-03-21",
+      "forecast_end": "2026-11-09",
+      "deviation_days": 233
+    }
+  },
+  "GET /public/customer/{token}": {
+    "status": 200,
+    "response": {
+      "company": {
+        "name": "ДомоСтрой",
+        "phone": "+7 343 000-00-00",
+        "email": "info@domostroy.example"
+      },
+      "project": {
+        "name": "Дом на Лесной",
+        "address": "Екатеринбург, ул. Лесная, 5"
+      },
+      "stages": [
+        {
+          "id": 7,
+          "project_id": 1,
+          "name": "Фундамент",
+          "start_date": "2026-03-01",
+          "end_date": "2026-03-21",
+          "percent": 100,
+          "status": "done",
+          "overdue": false,
+          "note": "Залили плиту",
+          "delay_reason": "",
+          "delay_days": 0,
+          "forecast_end": "2026-03-21",
+          "blocked_by": null,
+          "accepted": false,
+          "accepted_at": null,
+          "inspection": null
+        }
+      ],
+      "overall": 100,
+      "schedule": {
+        "planned_end": "2026-03-21",
+        "forecast_end": "2026-03-21",
+        "deviation_days": 0
+      },
+      "tasks": [
+        {
+          "id": 2,
+          "kind": "order",
+          "side": "contractor",
+          "source": "staff",
+          "title": "Укрепить опалубку",
+          "note": "До заливки",
+          "author": "Иван Петров",
+          "due_date": null,
+          "done": false,
+          "done_at": null,
+          "overdue": false
+        },
+        {
+          "id": 3,
+          "kind": "task",
+          "side": "contractor",
+          "source": "customer",
+          "title": "Можно сдвинуть окна левее?",
+          "note": "",
+          "author": "Анна",
+          "due_date": null,
+          "done": false,
+          "done_at": null,
+          "overdue": false
+        },
+        {
+          "id": 1,
+          "kind": "task",
+          "side": "customer",
+          "source": "staff",
+          "title": "Согласовать цвет кровли",
+          "note": "",
+          "author": "Иван Петров",
+          "due_date": "2026-04-10",
+          "done": true,
+          "done_at": "2026-01-15T10:30:00",
+          "overdue": false
+        },
+        {
+          "id": 4,
+          "kind": "task",
+          "side": "customer",
+          "source": "staff",
+          "title": "Выбрать плитку",
+          "note": "",
+          "author": "Иван Петров",
+          "due_date": null,
+          "done": true,
+          "done_at": "2026-01-15T10:30:00",
+          "overdue": false
+        }
+      ],
+      "activity": [
+        {
+          "id": 16,
+          "kind": "doc",
+          "text": "Новая версия 2: Раздел КР, фундаментная плита",
+          "actor": "Иван Петров",
+          "created_at": "2026-01-15T10:30:00"
+        },
+        {
+          "id": 15,
+          "kind": "doc",
+          "text": "Передано в работу: Раздел КР, фундаментная плита",
+          "actor": "Иван Петров",
+          "created_at": "2026-01-15T10:30:00"
+        },
+        {
+          "id": 14,
+          "kind": "doc",
+          "text": "Виза «Заказчик» подписана: Раздел КР, фундаментная плита",
+          "actor": "Анна",
+          "created_at": "2026-01-15T10:30:00"
+        },
+        {
+          "id": 13,
+          "kind": "doc",
+          "text": "Виза «Главный инженер» подписана: Раздел КР, фундаментная плита",
+          "actor": "Иван Петров",
+          "created_at": "2026-01-15T10:30:00"
+        },
+        {
+          "id": 12,
+          "kind": "doc",
+          "text": "Документ на визировании: Раздел КР, фундаментная плита",
+          "actor": "Иван Петров",
+          "created_at": "2026-01-15T10:30:00"
+        },
+        {
+          "id": 11,
+          "kind": "report",
+          "text": "Добавлено фото: Армирование плиты",
+          "actor": "Иван Петров",
+          "created_at": "2026-01-15T10:30:00"
+        },
+        {
+          "id": 10,
+          "kind": "task",
+          "text": "Заказчик выполнил: Выбрать плитку",
+          "actor": "Заказчик",
+          "created_at": "2026-01-15T10:30:00"
+        },
+        {
+          "id": 9,
+          "kind": "task",
+          "text": "Задача: Выбрать плитку",
+          "actor": "Иван Петров",
+          "created_at": "2026-01-15T10:30:00"
+        },
+        {
+          "id": 8,
+          "kind": "task",
+          "text": "Просьба от заказчика: Можно сдвинуть окна левее?",
+          "actor": "Анна",
+          "created_at": "2026-01-15T10:30:00"
+        },
+        {
+          "id": 7,
+          "kind": "task",
+          "text": "Задача «Согласовать цвет кровли»: выполнена",
+          "actor": "Иван Петров",
+          "created_at": "2026-01-15T10:30:00"
+        },
+        {
+          "id": 6,
+          "kind": "task",
+          "text": "Предписание: Укрепить опалубку",
+          "actor": "Иван Петров",
+          "created_at": "2026-01-15T10:30:00"
+        },
+        {
+          "id": 5,
+          "kind": "task",
+          "text": "Задача: Согласовать цвет кровли",
+          "actor": "Иван Петров",
+          "created_at": "2026-01-15T10:30:00"
+        },
+        {
+          "id": 3,
+          "kind": "stage",
+          "text": "Этап «Фундамент»: готовность 40% → 100%. Этап завершён.",
+          "actor": "Иван Петров",
+          "created_at": "2026-01-15T10:30:00"
+        },
+        {
+          "id": 2,
+          "kind": "stage",
+          "text": "Добавлен этап «Фундамент»",
+          "actor": "Иван Петров",
+          "created_at": "2026-01-15T10:30:00"
+        }
+      ],
+      "camera": {
+        "url": "https://cam.example.ru/live/123",
+        "label": "Въезд на участок"
+      },
+      "reports": [
+        {
+          "id": 1,
+          "stage_id": 7,
+          "kind": "photo",
+          "caption": "Армирование плиты",
+          "author": "Иван Петров",
+          "created_at": "2026-01-15T10:30:00",
+          "url": "/public/customer/Xk2b9TqLw0pVnA7rYc3dEg/reports/1/file"
+        }
+      ],
+      "docs": [
+        {
+          "id": 1,
+          "project_id": 1,
+          "title": "Раздел КР, фундаментная плита",
+          "section": "КР",
+          "filename": "kr-v2.pdf",
+          "version": 2,
+          "status": "on_review",
+          "created_by": "Иван Петров",
+          "created_at": "2026-01-15T10:30:00",
+          "released_at": null,
+          "released_by": "",
+          "url": "/public/customer/Xk2b9TqLw0pVnA7rYc3dEg/docs/1/file",
+          "active_visa_id": 3,
+          "visas": [
+            {
+              "id": 3,
+              "label": "Главный инженер",
+              "side": "staff",
+              "decision": "pending",
+              "comment": "",
+              "decided_by": "",
+              "decided_at": null
+            },
+            {
+              "id": 4,
+              "label": "Заказчик",
+              "side": "customer",
+              "decision": "pending",
+              "comment": "",
+              "decided_by": "",
+              "decided_at": null
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "GET /public/customer/{token}/chat": {
+    "status": 200,
+    "response": {
+      "messages": [
+        {
+          "id": 1,
+          "side": "staff",
+          "author": "Иван Петров",
+          "body": "Завтра привезём арматуру, будьте на объекте с 9 утра",
+          "created_at": "2026-01-15T10:30:00"
+        },
+        {
+          "id": 2,
+          "side": "customer",
+          "author": "Анна",
+          "body": "Хорошо, буду к девяти",
+          "created_at": "2026-01-15T10:30:00"
+        }
+      ]
+    },
+    "query": {
+      "after": 0
+    }
+  },
+  "GET /public/offers/{token}": {
+    "status": 200,
+    "response": {
+      "company": {
+        "name": "ДомоСтрой",
+        "phone": "",
+        "email": "",
+        "details": ""
+      },
+      "title": "Дом 120 м² для Анны Смирновой",
+      "address": "Сысерть",
+      "client": "Анна Смирнова",
+      "date": "2026-10-28",
+      "valid_until": "2026-12-31",
+      "expired": false,
+      "note": "Цены действуют до конца месяца",
+      "items": [
+        {
+          "title": "Фундамент плитный",
+          "quantity": 1.0,
+          "unit": "компл",
+          "price": 900000.0,
+          "total": 900000.0
+        },
+        {
+          "title": "Стены из газобетона",
+          "quantity": 120.0,
+          "unit": "м²",
+          "price": 18000.0,
+          "total": 2160000.0
+        }
+      ],
+      "total": 3060000.0,
+      "accepted_at": null
+    }
+  },
+  "GET /purchases": {
+    "status": 200,
+    "response": [
+      {
+        "item": "Арматура А500, 12 мм",
+        "quantity": 2.5,
+        "unit": "т",
+        "amount": 175000.0,
+        "status": "ordered",
+        "contract_id": null,
+        "counterparty_id": 1,
+        "id": 1,
+        "project_id": 1
+      }
+    ],
+    "x_total_count": 1,
+    "query": {
+      "project_id": 1
+    }
+  },
+  "GET /search": {
+    "status": 200,
+    "response": {
+      "deals": [],
+      "contacts": [
+        {
+          "id": 1,
+          "name": "ООО Кирпичный завод",
+          "kind": "supplier"
+        }
+      ],
+      "documents": [
+        {
+          "id": 1,
+          "title": "Счёт на кирпич № 17",
+          "project_id": 1
+        }
+      ],
+      "projects": []
+    },
+    "query": {
+      "q": "кирпич"
+    }
+  },
+  "GET /tasks": {
+    "status": 200,
+    "response": []
+  },
+  "GET /team": {
+    "status": 200,
+    "response": [
+      {
+        "id": 1,
+        "email": "owner@example.com",
+        "name": "Иван Петров",
+        "role": "owner"
+      },
+      {
+        "id": 2,
+        "email": "foreman@example.com",
+        "name": "Пётр Сидоров",
+        "role": "foreman"
+      }
+    ]
+  },
+  "GET /telegram/status": {
+    "status": 200,
+    "response": {
+      "enabled": false,
+      "linked": false
+    }
+  },
+  "GET /timesheet": {
+    "status": 200,
+    "response": [
+      {
+        "id": 1,
+        "worker_id": 1,
+        "project_id": 1,
+        "work_date": "2026-01-12",
+        "hours": 8.0,
+        "note": "Опалубка"
+      }
+    ],
+    "query": {
+      "date_from": "2026-01-01",
+      "date_to": "2026-01-31"
+    }
+  },
+  "GET /timesheet/summary": {
+    "status": 200,
+    "response": {
+      "month": "2026-01",
+      "workers": [
+        {
+          "worker_id": 1,
+          "name": "Олег Иванов",
+          "hours": 8.0,
+          "pay": 3600.0,
+          "days": 1,
+          "by_project": {
+            "Дом на Лесной": 8.0
+          }
+        }
+      ],
+      "projects": [
+        {
+          "project_id": 1,
+          "name": "Дом на Лесной",
+          "hours": 8.0,
+          "pay": 3600.0
+        }
+      ],
+      "total_hours": 8.0,
+      "total_pay": 3600.0
+    },
+    "query": {
+      "month": "2026-01"
+    }
+  },
+  "GET /todos": {
+    "status": 200,
+    "response": [],
+    "x_total_count": 0,
+    "query": {
+      "mine": "true"
+    }
+  },
+  "GET /trash": {
+    "status": 200,
+    "response": [
+      {
+        "entity": "contacts",
+        "kind": "Контакт",
+        "id": 1,
+        "title": "ООО Кирпичный завод",
+        "deleted_at": "2026-01-15T10:30:00"
+      },
+      {
+        "entity": "contracts",
+        "kind": "Договор",
+        "id": 1,
+        "title": "Договор поставки кирпича",
+        "deleted_at": "2026-01-15T10:30:00"
+      },
+      {
+        "entity": "documents",
+        "kind": "Документ",
+        "id": 2,
+        "title": "Чек: цемент",
+        "deleted_at": "2026-01-15T10:30:00"
+      },
+      {
+        "entity": "purchases",
+        "kind": "Закупка",
+        "id": 1,
+        "title": "Арматура А500, 12 мм",
+        "deleted_at": "2026-01-15T10:30:00"
+      },
+      {
+        "entity": "deals",
+        "kind": "Сделка",
+        "id": 1,
+        "title": "Дом 120 м² для Анны Смирновой",
+        "deleted_at": "2026-01-15T10:30:00"
+      }
+    ]
+  },
+  "GET /workers": {
+    "status": 200,
+    "response": [
+      {
+        "id": 1,
+        "name": "Олег Иванов",
+        "position": "Плотник",
+        "active": true,
+        "hourly_rate": 400.0
+      }
+    ]
+  },
+  "PATCH /contracts/{contract_id}": {
+    "status": 200,
+    "response": {
+      "title": "Договор поставки кирпича",
+      "counterparty_id": 1,
+      "amount": 480000.0,
+      "status": "closed",
+      "due_date": "2026-06-30",
+      "id": 1,
+      "project_id": 1
+    },
+    "request": {
+      "status": "closed"
+    }
+  },
+  "PATCH /counterparties/{counterparty_id}": {
+    "status": 200,
+    "response": {
+      "name": "ООО Кирпичный завод",
+      "kind": "supplier",
+      "inn": "6670000001",
+      "phone": "+7 343 000-00-01",
+      "email": "zakaz@kirpich.example",
+      "id": 1
+    },
+    "request": {
+      "email": "zakaz@kirpich.example"
+    }
+  },
+  "PATCH /deals/{deal_id}": {
+    "status": 200,
+    "response": {
+      "id": 1,
+      "pipeline_id": 1,
+      "stage_id": 1,
+      "title": "Дом 120 м² для Анны Смирновой",
+      "counterparty_id": 2,
+      "amount": 6800000.0,
+      "responsible_id": 1,
+      "due_date": null,
+      "address": "Сысерть",
+      "project_id": null,
+      "is_demo": false,
+      "unsorted": false,
+      "source": "manual",
+      "state": "open",
+      "created_at": "2026-01-15T10:30:00",
+      "events": [
+        {
+          "id": 1,
+          "user_id": 1,
+          "kind": "created",
+          "text": "Сделка создана на этапе «Заявка»",
+          "created_at": "2026-01-15T10:30:00"
+        }
+      ],
+      "todos": [],
+      "items": [],
+      "offer_note": "",
+      "offer_valid_until": null,
+      "offer_shared": false,
+      "offer_accepted_at": null
+    },
+    "request": {
+      "amount": 6800000
+    }
+  },
+  "PATCH /materials/{material_id}": {
+    "status": 200,
+    "response": {
+      "id": 1,
+      "name": "Цемент М500",
+      "unit": "меш",
+      "min_stock": 40.0,
+      "active": true,
+      "stock": 0.0,
+      "reserved": 0.0,
+      "available": 0.0,
+      "avg_price": 0.0,
+      "value": 0.0,
+      "low": true
+    },
+    "request": {
+      "min_stock": 40
+    }
+  },
+  "PATCH /payments/{payment_id}": {
+    "status": 200,
+    "response": {
+      "id": 2,
+      "project_id": 1,
+      "counterparty_id": null,
+      "document_id": null,
+      "match": "",
+      "pay_date": "2026-01-13",
+      "amount": 9999.0,
+      "direction": "out",
+      "purpose": "Хозяйственные расходы",
+      "party_name": "ИП Неизвестный",
+      "party_inn": "6600000777",
+      "doc_number": "602"
+    },
+    "request": {
+      "project_id": 1
+    }
+  },
+  "PATCH /pipelines/{pipeline_id}": {
+    "status": 200,
+    "response": {
+      "id": 2,
+      "name": "Дома под ключ (2026)",
+      "position": 1,
+      "stages": [
+        {
+          "id": 9,
+          "name": "Новая",
+          "position": 0,
+          "kind": "open",
+          "automations": []
+        },
+        {
+          "id": 10,
+          "name": "В работе",
+          "position": 1,
+          "kind": "open",
+          "automations": []
+        },
+        {
+          "id": 11,
+          "name": "Успешно",
+          "position": 2,
+          "kind": "won",
+          "automations": []
+        },
+        {
+          "id": 12,
+          "name": "Отказ",
+          "position": 3,
+          "kind": "lost",
+          "automations": []
+        }
+      ]
+    },
+    "request": {
+      "name": "Дома под ключ (2026)"
+    }
+  },
+  "PATCH /plan-items/{item_id}": {
+    "status": 200,
+    "response": {
+      "id": 1,
+      "title": "Аванс 30%",
+      "due_date": "2026-03-10",
+      "amount": 1350000.0,
+      "received": 0.0,
+      "remaining": 1350000.0,
+      "status": "overdue",
+      "received_on": null,
+      "note": "По счёту 1"
+    },
+    "request": {
+      "note": "По счёту 1"
+    }
+  },
+  "PATCH /projects/{project_id}": {
+    "status": 200,
+    "response": {
+      "name": "Дом на Лесной",
+      "address": "Екатеринбург, ул. Лесная, 5",
+      "status": "in_progress",
+      "start_date": "2026-03-01",
+      "end_date": "2026-11-30",
+      "contract_value": 0.0,
+      "manager_id": null,
+      "foreman_id": null,
+      "id": 1,
+      "is_demo": false
+    },
+    "request": {
+      "end_date": "2026-11-30"
+    }
+  },
+  "PATCH /purchases/{purchase_id}": {
+    "status": 200,
+    "response": {
+      "item": "Арматура А500, 12 мм",
+      "quantity": 2.5,
+      "unit": "т",
+      "amount": 175000.0,
+      "status": "delivered",
+      "contract_id": null,
+      "counterparty_id": 1,
+      "id": 1,
+      "project_id": 1
+    },
+    "request": {
+      "status": "delivered"
+    }
+  },
+  "PATCH /site-tasks/{task_id}": {
+    "status": 200,
+    "response": {
+      "id": 1,
+      "kind": "task",
+      "side": "customer",
+      "source": "staff",
+      "title": "Согласовать цвет кровли",
+      "note": "",
+      "author": "Иван Петров",
+      "due_date": "2026-04-10",
+      "done": true,
+      "done_at": "2026-01-15T10:30:00",
+      "overdue": false,
+      "status": "done",
+      "priority": "normal",
+      "assignee_id": null,
+      "assignee_name": "",
+      "start_date": null,
+      "reason": "",
+      "requires_review": false,
+      "stage_id": null
+    },
+    "request": {
+      "done": true
+    }
+  },
+  "PATCH /stages/{stage_id}": {
+    "status": 200,
+    "response": {
+      "id": 13,
+      "name": "Замер и смета",
+      "position": 8,
+      "kind": "open",
+      "automations": []
+    },
+    "request": {
+      "name": "Замер и смета"
+    }
+  },
+  "PATCH /todos/{todo_id}": {
+    "status": 200,
+    "response": {
+      "id": 1,
+      "title": "Позвонить заказчику",
+      "assignee_id": 1,
+      "due_date": "2026-11-05",
+      "done": true,
+      "deal_id": 1,
+      "project_id": null,
+      "overdue": false
+    },
+    "request": {
+      "done": true
+    }
+  },
+  "PATCH /work-stages/{stage_id}": {
+    "status": 200,
+    "response": {
+      "id": 7,
+      "project_id": 1,
+      "name": "Фундамент",
+      "start_date": "2026-03-01",
+      "end_date": "2026-03-21",
+      "percent": 100,
+      "status": "done",
+      "overdue": false,
+      "note": "Залили плиту",
+      "delay_reason": "",
+      "delay_days": 0,
+      "forecast_end": "2026-03-21",
+      "blocked_by": null,
+      "accepted": false,
+      "accepted_at": null,
+      "inspection": null,
+      "depends_on_id": null,
+      "responsible_id": null,
+      "responsible_name": "",
+      "conflict": false,
+      "needs_reason": false
+    },
+    "request": {
+      "percent": 100
+    }
+  },
+  "PATCH /workers/{worker_id}": {
+    "status": 200,
+    "response": {
+      "id": 1,
+      "name": "Олег Иванов",
+      "position": "Плотник",
+      "active": true,
+      "hourly_rate": 450.0
+    },
+    "request": {
+      "hourly_rate": 450
+    }
+  },
+  "POST /auth/forgot": {
+    "status": 202,
+    "response": {
+      "sent": true
+    },
+    "request": {
+      "email": "owner@example.com"
+    }
+  },
+  "POST /auth/login": {
+    "status": 200,
+    "response": {
+      "id": 1,
+      "email": "owner@example.com",
+      "name": "Иван Петров",
+      "role": "owner",
+      "organization_id": 1,
+      "plan": "start",
+      "can": [
+        "ai.use",
+        "analytics.read",
+        "audit.read",
+        "budget.write",
+        "camera.read",
+        "camera.write",
+        "chat.read",
+        "chat.write",
+        "contacts.write",
+        "contracts.write",
+        "deals.write",
+        "demo.manage",
+        "documents.write",
+        "estimates.approve",
+        "estimates.read",
+        "estimates.write",
+        "feed.read",
+        "finance.read",
+        "finance.write",
+        "goal.write",
+        "inspections.perform",
+        "inspections.read",
+        "inspections.request",
+        "leads.manage",
+        "materials.issue",
+        "materials.read",
+        "materials.request",
+        "materials.write",
+        "money.read",
+        "money.write",
+        "payroll.read",
+        "payroll.write",
+        "pdocs.read",
+        "pdocs.write",
+        "pipelines.admin",
+        "portfolio.read",
+        "projects.write",
+        "purchases.write",
+        "reports.read",
+        "reports.write",
+        "settings.manage",
+        "sitetasks.read",
+        "sitetasks.write",
+        "stages.read",
+        "stages.write",
+        "tasks.review",
+        "team.manage",
+        "timesheet.read",
+        "timesheet.write",
+        "trash.manage"
+      ]
+    },
+    "request": {
+      "email": "owner@example.com",
+      "password": "Kirpich-2026-Dom"
+    }
+  },
+  "POST /auth/logout": {
+    "status": 204
+  },
+  "POST /auth/logout-all": {
+    "status": 204
+  },
+  "POST /auth/password": {
+    "status": 204,
+    "request": {
+      "old_password": "Kirpich-2026-Dom",
+      "new_password": "Drugoj-Parol-2027"
+    }
+  },
+  "POST /auth/register": {
+    "status": 201,
+    "response": {
+      "id": 1,
+      "email": "owner@example.com",
+      "name": "Иван Петров",
+      "role": "owner",
+      "organization_id": 1,
+      "plan": "start",
+      "can": [
+        "ai.use",
+        "analytics.read",
+        "audit.read",
+        "budget.write",
+        "camera.read",
+        "camera.write",
+        "chat.read",
+        "chat.write",
+        "contacts.write",
+        "contracts.write",
+        "deals.write",
+        "demo.manage",
+        "documents.write",
+        "estimates.approve",
+        "estimates.read",
+        "estimates.write",
+        "feed.read",
+        "finance.read",
+        "finance.write",
+        "goal.write",
+        "inspections.perform",
+        "inspections.read",
+        "inspections.request",
+        "leads.manage",
+        "materials.issue",
+        "materials.read",
+        "materials.request",
+        "materials.write",
+        "money.read",
+        "money.write",
+        "payroll.read",
+        "payroll.write",
+        "pdocs.read",
+        "pdocs.write",
+        "pipelines.admin",
+        "portfolio.read",
+        "projects.write",
+        "purchases.write",
+        "reports.read",
+        "reports.write",
+        "settings.manage",
+        "sitetasks.read",
+        "sitetasks.write",
+        "stages.read",
+        "stages.write",
+        "tasks.review",
+        "team.manage",
+        "timesheet.read",
+        "timesheet.write",
+        "trash.manage"
+      ]
+    },
+    "request": {
+      "email": "owner@example.com",
+      "password": "Kirpich-2026-Dom",
+      "name": "Иван Петров",
+      "org_name": "ДомоСтрой"
+    }
+  },
+  "POST /counterparties": {
+    "status": 201,
+    "response": {
+      "name": "ООО Кирпичный завод",
+      "kind": "supplier",
+      "inn": "6670000001",
+      "phone": "+7 343 000-00-01",
+      "email": "",
+      "id": 1
+    },
+    "request": {
+      "name": "ООО Кирпичный завод",
+      "kind": "supplier",
+      "inn": "6670000001",
+      "phone": "+7 343 000-00-01"
+    }
+  },
+  "POST /deals": {
+    "status": 201,
+    "response": {
+      "id": 1,
+      "pipeline_id": 1,
+      "stage_id": 1,
+      "title": "Дом 120 м² для Анны Смирновой",
+      "counterparty_id": 2,
+      "amount": 6500000.0,
+      "responsible_id": 1,
+      "due_date": null,
+      "address": "Сысерть",
+      "project_id": null,
+      "is_demo": false,
+      "unsorted": false,
+      "source": "manual",
+      "state": "open",
+      "created_at": "2026-01-15T10:30:00",
+      "events": [
+        {
+          "id": 1,
+          "user_id": 1,
+          "kind": "created",
+          "text": "Сделка создана на этапе «Заявка»",
+          "created_at": "2026-01-15T10:30:00"
+        }
+      ],
+      "todos": [],
+      "items": [],
+      "offer_note": "",
+      "offer_valid_until": null,
+      "offer_shared": false,
+      "offer_accepted_at": null
+    },
+    "request": {
+      "pipeline_id": 1,
+      "title": "Дом 120 м² для Анны Смирновой",
+      "customer_name": "Анна Смирнова",
+      "customer_phone": "+7 900 000-00-00",
+      "amount": 6500000,
+      "address": "Сысерть"
+    }
+  },
+  "POST /deals/{deal_id}/accept": {
+    "status": 200,
+    "response": {
+      "id": 2,
+      "pipeline_id": 1,
+      "stage_id": 1,
+      "title": "Заявка: Олег",
+      "counterparty_id": 3,
+      "amount": 0.0,
+      "responsible_id": 1,
+      "due_date": null,
+      "address": "",
+      "project_id": null,
+      "is_demo": false,
+      "unsorted": false,
+      "source": "site",
+      "state": "open",
+      "created_at": "2026-01-15T10:30:00",
+      "events": [
+        {
+          "id": 10,
+          "user_id": 1,
+          "kind": "moved",
+          "text": "Заявка принята в работу",
+          "created_at": "2026-01-15T10:30:00"
+        },
+        {
+          "id": 9,
+          "user_id": null,
+          "kind": "note",
+          "text": "Хочу баню 6х4",
+          "created_at": "2026-01-15T10:30:00"
+        },
+        {
+          "id": 8,
+          "user_id": null,
+          "kind": "created",
+          "text": "Заявка получена (Сайт · +7 900 111-22-33)",
+          "created_at": "2026-01-15T10:30:00"
+        }
+      ],
+      "todos": [],
+      "items": [],
+      "offer_note": "",
+      "offer_valid_until": null,
+      "offer_shared": false,
+      "offer_accepted_at": null
+    },
+    "request": {}
+  },
+  "POST /deals/{deal_id}/move": {
+    "status": 200,
+    "response": {
+      "id": 1,
+      "pipeline_id": 1,
+      "stage_id": 2,
+      "title": "Дом 120 м² для Анны Смирновой",
+      "counterparty_id": 2,
+      "amount": 6800000.0,
+      "responsible_id": 1,
+      "due_date": null,
+      "address": "Сысерть",
+      "project_id": null,
+      "is_demo": false,
+      "unsorted": false,
+      "source": "manual",
+      "state": "open",
+      "created_at": "2026-01-15T10:30:00",
+      "events": [
+        {
+          "id": 2,
+          "user_id": 1,
+          "kind": "moved",
+          "text": "Этап: «Заявка» → «Замер или осмотр»",
+          "created_at": "2026-01-15T10:30:00"
+        },
+        {
+          "id": 1,
+          "user_id": 1,
+          "kind": "created",
+          "text": "Сделка создана на этапе «Заявка»",
+          "created_at": "2026-01-15T10:30:00"
+        }
+      ],
+      "todos": [],
+      "items": [],
+      "offer_note": "",
+      "offer_valid_until": null,
+      "offer_shared": false,
+      "offer_accepted_at": null
+    },
+    "request": {
+      "stage_id": 2
+    }
+  },
+  "POST /deals/{deal_id}/notes": {
+    "status": 201,
+    "response": {
+      "id": 1,
+      "pipeline_id": 1,
+      "stage_id": 2,
+      "title": "Дом 120 м² для Анны Смирновой",
+      "counterparty_id": 2,
+      "amount": 6800000.0,
+      "responsible_id": 1,
+      "due_date": null,
+      "address": "Сысерть",
+      "project_id": null,
+      "is_demo": false,
+      "unsorted": false,
+      "source": "manual",
+      "state": "open",
+      "created_at": "2026-01-15T10:30:00",
+      "events": [
+        {
+          "id": 3,
+          "user_id": 1,
+          "kind": "note",
+          "text": "Клиент просит смету до пятницы",
+          "created_at": "2026-01-15T10:30:00"
+        },
+        {
+          "id": 2,
+          "user_id": 1,
+          "kind": "moved",
+          "text": "Этап: «Заявка» → «Замер или осмотр»",
+          "created_at": "2026-01-15T10:30:00"
+        },
+        {
+          "id": 1,
+          "user_id": 1,
+          "kind": "created",
+          "text": "Сделка создана на этапе «Заявка»",
+          "created_at": "2026-01-15T10:30:00"
+        }
+      ],
+      "todos": [],
+      "items": [],
+      "offer_note": "",
+      "offer_valid_until": null,
+      "offer_shared": false,
+      "offer_accepted_at": null
+    },
+    "request": {
+      "text": "Клиент просит смету до пятницы"
+    }
+  },
+  "POST /deals/{deal_id}/offer/share": {
+    "status": 200,
+    "response": {
+      "token": "Xk2b9TqLw0pVnA7rYc3dEg",
+      "path": "/offer.html?t=Xk2b9TqLw0pVnA7rYc3dEg",
+      "url": ""
+    }
+  },
+  "POST /deals/{deal_id}/offer/unshare": {
+    "status": 204
+  },
+  "POST /deals/{deal_id}/reject": {
+    "status": 204,
+    "request": {
+      "reason": "Не наш регион"
+    }
+  },
+  "POST /demo": {
+    "status": 200,
+    "response": {
+      "name": "Демо: жилой дом на Ленина",
+      "address": "Екатеринбург, ул. Ленина, 10",
+      "status": "in_progress",
+      "start_date": "2026-09-28",
+      "end_date": null,
+      "contract_value": 0.0,
+      "manager_id": null,
+      "foreman_id": null,
+      "id": 3,
+      "is_demo": true
+    }
+  },
+  "POST /documents/{document_id}/decision": {
+    "status": 200,
+    "response": {
+      "id": 1,
+      "project_id": 1,
+      "counterparty_id": 1,
+      "assignee_id": null,
+      "contract_id": null,
+      "title": "Счёт на кирпич № 17",
+      "created_by": 1,
+      "number": "17",
+      "amount": 42000.0,
+      "paid_amount": 0.0,
+      "pay_status": "",
+      "doc_type": "invoice",
+      "category": "",
+      "status": "signed",
+      "due_date": null,
+      "version": 2,
+      "overdue": false,
+      "created_at": "2026-01-15T10:30:00"
+    },
+    "request": {
+      "decision": "approved",
+      "comment": "Оплатить на этой неделе"
+    }
+  },
+  "POST /documents/{document_id}/submit": {
+    "status": 200,
+    "response": {
+      "id": 1,
+      "project_id": 1,
+      "counterparty_id": 1,
+      "assignee_id": null,
+      "contract_id": null,
+      "title": "Счёт на кирпич № 17",
+      "created_by": 1,
+      "number": "17",
+      "amount": 42000.0,
+      "paid_amount": 0.0,
+      "pay_status": "",
+      "doc_type": "invoice",
+      "category": "",
+      "status": "in_review",
+      "due_date": null,
+      "version": 2,
+      "overdue": false,
+      "created_at": "2026-01-15T10:30:00"
+    }
+  },
+  "POST /documents/{document_id}/versions": {
+    "status": 201,
+    "response": {
+      "id": 1,
+      "project_id": 1,
+      "counterparty_id": 1,
+      "assignee_id": null,
+      "contract_id": null,
+      "title": "Счёт на кирпич № 17",
+      "created_by": 1,
+      "number": "17",
+      "amount": 42000.0,
+      "paid_amount": 0.0,
+      "pay_status": "",
+      "doc_type": "invoice",
+      "category": "",
+      "status": "draft",
+      "due_date": null,
+      "version": 2,
+      "overdue": false,
+      "created_at": "2026-01-15T10:30:00"
+    }
+  },
+  "POST /estimates/{estimate_id}/apply-budget": {
+    "status": 200,
+    "response": {
+      "budget": {
+        "materials": 208000.0,
+        "labor": 180000.0,
+        "subcontract": 0.0,
+        "equipment": 0.0,
+        "transport": 0.0,
+        "other": 0.0
+      },
+      "contract_value": 4500000.0
+    },
+    "request": {
+      "set_contract_value": false
+    }
+  },
+  "POST /estimates/{estimate_id}/approve": {
+    "status": 200,
+    "response": {
+      "id": 1,
+      "project_id": 1,
+      "title": "Коробка дома",
+      "version": 1,
+      "status": "approved",
+      "markup_pct": 10.0,
+      "discount_pct": 5.0,
+      "note": "Первая версия",
+      "parent_id": null,
+      "created_by": "Иван Петров",
+      "approved_by": "Иван Петров",
+      "approved_at": "2026-01-15T10:30:00",
+      "created_at": "2026-01-15T10:30:00",
+      "items_count": 2,
+      "by_section": {
+        "materials": 208000.0,
+        "work": 180000.0,
+        "equipment": 0.0,
+        "transport": 0.0,
+        "subcontract": 0.0,
+        "other": 0.0
+      },
+      "subtotal": 388000.0,
+      "markup": 38800.0,
+      "discount": 21340.0,
+      "extra": 0.0,
+      "total": 405460.0,
+      "items": [
+        {
+          "id": 1,
+          "section": "materials",
+          "title": "Бетон В25",
+          "quantity": 40.0,
+          "unit": "м3",
+          "price": 5200.0,
+          "sum": 208000.0,
+          "material_id": 1
+        },
+        {
+          "id": 2,
+          "section": "work",
+          "title": "Монтаж опалубки",
+          "quantity": 1.0,
+          "unit": "компл",
+          "price": 180000.0,
+          "sum": 180000.0,
+          "material_id": null
+        }
+      ]
+    }
+  },
+  "POST /estimates/{estimate_id}/new-version": {
+    "status": 201,
+    "response": {
+      "id": 2,
+      "project_id": 1,
+      "title": "Коробка дома",
+      "version": 2,
+      "status": "draft",
+      "markup_pct": 10.0,
+      "discount_pct": 5.0,
+      "note": "Первая версия",
+      "parent_id": 1,
+      "created_by": "Иван Петров",
+      "approved_by": "",
+      "approved_at": null,
+      "created_at": "2026-01-15T10:30:00",
+      "items_count": 2,
+      "by_section": {
+        "materials": 208000.0,
+        "work": 180000.0,
+        "equipment": 0.0,
+        "transport": 0.0,
+        "subcontract": 0.0,
+        "other": 0.0
+      },
+      "subtotal": 388000.0,
+      "markup": 38800.0,
+      "discount": 21340.0,
+      "extra": 0.0,
+      "total": 405460.0,
+      "items": [
+        {
+          "id": 3,
+          "section": "materials",
+          "title": "Бетон В25",
+          "quantity": 40.0,
+          "unit": "м3",
+          "price": 5200.0,
+          "sum": 208000.0,
+          "material_id": 1
+        },
+        {
+          "id": 4,
+          "section": "work",
+          "title": "Монтаж опалубки",
+          "quantity": 1.0,
+          "unit": "компл",
+          "price": 180000.0,
+          "sum": 180000.0,
+          "material_id": null
+        }
+      ]
+    }
+  },
+  "POST /inspections/{inspection_id}/reinspect": {
+    "status": 201,
+    "response": {
+      "id": 2,
+      "project_id": 1,
+      "stage_id": 7,
+      "stage_name": "Фундамент",
+      "status": "requested",
+      "requested_by": "Иван Петров",
+      "inspector": "",
+      "scheduled_date": null,
+      "inspected_at": null,
+      "notes": "",
+      "fix_by": null,
+      "previous_id": 1,
+      "created_at": "2026-01-15T10:30:00",
+      "remarks": [],
+      "all_fixed": false
+    },
+    "request": {}
+  },
+  "POST /inspections/{inspection_id}/result": {
+    "status": 200,
+    "response": {
+      "id": 1,
+      "project_id": 1,
+      "stage_id": 7,
+      "stage_name": "Фундамент",
+      "status": "failed",
+      "requested_by": "Иван Петров",
+      "inspector": "Иван Петров",
+      "scheduled_date": null,
+      "inspected_at": "2026-01-15T10:30:00",
+      "notes": "Есть трещина",
+      "fix_by": "2026-04-10",
+      "previous_id": null,
+      "created_at": "2026-01-15T10:30:00",
+      "remarks": [
+        {
+          "id": 1,
+          "text": "Трещина в углу плиты",
+          "report_id": null,
+          "task_id": 6,
+          "task_status": "new",
+          "fixed": false
+        }
+      ],
+      "all_fixed": false
+    },
+    "request": {
+      "result": "failed",
+      "notes": "Есть трещина",
+      "fix_by": "2026-04-10",
+      "remarks": [
+        {
+          "text": "Трещина в углу плиты"
+        }
+      ]
+    }
+  },
+  "POST /leads/settings/rotate": {
+    "status": 200,
+    "response": {
+      "key": "Xk2b9TqLw0pVnA7rYc3dEg",
+      "form_path": "/lead.html?k=Xk2b9TqLw0pVnA7rYc3dEg",
+      "form_url": "",
+      "iframe": "<iframe src=\"/lead.html?k=Xk2b9TqLw0pVnA7rYc3dEg\" width=\"100%\" height=\"460\" style=\"border:0\"></iframe>",
+      "telegram_url": ""
+    }
+  },
+  "POST /material-requests/{request_id}/cancel": {
+    "status": 200,
+    "response": {
+      "id": 3,
+      "project_id": 1,
+      "project_name": "Дом на Лесной",
+      "material_id": null,
+      "item": "Саморезы",
+      "quantity": 5.0,
+      "unit": "кг",
+      "issued": 0.0,
+      "remaining": 5.0,
+      "needed_by": null,
+      "reason": "",
+      "status": "cancelled",
+      "purchase_id": null,
+      "created_by": "Иван Петров",
+      "created_at": "2026-01-15T10:30:00",
+      "in_stock": null,
+      "shortage": null,
+      "overdue": false
+    }
+  },
+  "POST /material-requests/{request_id}/issue": {
+    "status": 200,
+    "response": {
+      "id": 1,
+      "project_id": 1,
+      "project_name": "Дом на Лесной",
+      "material_id": 1,
+      "item": "Цемент М500",
+      "quantity": 30.0,
+      "unit": "меш",
+      "issued": 30.0,
+      "remaining": 0.0,
+      "needed_by": "2026-04-01",
+      "reason": "Армопояс",
+      "status": "issued",
+      "purchase_id": null,
+      "created_by": "Иван Петров",
+      "created_at": "2026-01-15T10:30:00",
+      "in_stock": 70.0,
+      "shortage": null,
+      "overdue": false
+    },
+    "request": {}
+  },
+  "POST /material-requests/{request_id}/to-purchase": {
+    "status": 200,
+    "response": {
+      "purchase_id": 2,
+      "quantity": 190.0,
+      "request": {
+        "id": 2,
+        "project_id": 1,
+        "project_name": "Дом на Лесной",
+        "material_id": 1,
+        "item": "Цемент М500",
+        "quantity": 200.0,
+        "unit": "меш",
+        "issued": 10.0,
+        "remaining": 190.0,
+        "needed_by": null,
+        "reason": "",
+        "status": "purchase",
+        "purchase_id": 2,
+        "created_by": "Иван Петров",
+        "created_at": "2026-01-15T10:30:00",
+        "in_stock": 60.0,
+        "shortage": 130.0,
+        "overdue": false
+      }
+    }
+  },
+  "POST /materials": {
+    "status": 201,
+    "response": {
+      "id": 1,
+      "name": "Цемент М500",
+      "unit": "меш",
+      "min_stock": 50.0,
+      "active": true,
+      "stock": 0.0,
+      "reserved": 0.0,
+      "available": 0.0,
+      "avg_price": 0.0,
+      "value": 0.0,
+      "low": true
+    },
+    "request": {
+      "name": "Цемент М500",
+      "unit": "меш",
+      "min_stock": 50
+    }
+  },
+  "POST /materials/{material_id}/movements": {
+    "status": 201,
+    "response": {
+      "id": 1,
+      "kind": "in",
+      "quantity": 100.0,
+      "price": 420.0,
+      "amount": 42000.0,
+      "project_id": null,
+      "project_name": "",
+      "counterparty_id": null,
+      "doc_number": "Н-15",
+      "note": "",
+      "moved_on": "2026-10-28",
+      "created_by": "Иван Петров",
+      "request_id": null,
+      "purchase_id": null
+    },
+    "request": {
+      "kind": "in",
+      "quantity": 100,
+      "price": 420,
+      "doc_number": "Н-15"
+    }
+  },
+  "POST /notifications/read": {
+    "status": 204,
+    "request": {
+      "all": true
+    }
+  },
+  "POST /payments/import": {
+    "status": 200,
+    "response": {
+      "account": "40702810000000000001",
+      "rows": 2,
+      "new": 2,
+      "duplicates": 0,
+      "matched": 1,
+      "invoices": 1,
+      "skipped": 0,
+      "created": 2,
+      "preview": [
+        {
+          "pay_date": "2026-01-12",
+          "amount": 42000.0,
+          "direction": "out",
+          "party_name": "ООО Кирпичный завод",
+          "purpose": "Оплата по счету № 17 за кирпич",
+          "project_id": 1,
+          "invoice": true
+        },
+        {
+          "pay_date": "2026-01-13",
+          "amount": 9999.0,
+          "direction": "out",
+          "party_name": "ИП Неизвестный",
+          "purpose": "Хозяйственные расходы",
+          "project_id": null,
+          "invoice": false
+        }
+      ],
+      "dry_run": false
+    }
+  },
+  "POST /payments/rematch": {
+    "status": 200,
+    "response": {
+      "matched": 0,
+      "checked": 1
+    }
+  },
+  "POST /pipelines": {
+    "status": 201,
+    "response": {
+      "id": 2,
+      "name": "Дома под ключ",
+      "position": 1,
+      "stages": [
+        {
+          "id": 9,
+          "name": "Новая",
+          "position": 0,
+          "kind": "open",
+          "automations": []
+        },
+        {
+          "id": 10,
+          "name": "В работе",
+          "position": 1,
+          "kind": "open",
+          "automations": []
+        },
+        {
+          "id": 11,
+          "name": "Успешно",
+          "position": 2,
+          "kind": "won",
+          "automations": []
+        },
+        {
+          "id": 12,
+          "name": "Отказ",
+          "position": 3,
+          "kind": "lost",
+          "automations": []
+        }
+      ]
+    },
+    "request": {
+      "name": "Дома под ключ"
+    }
+  },
+  "POST /pipelines/{pipeline_id}/stages": {
+    "status": 201,
+    "response": {
+      "id": 13,
+      "name": "Выезд на замер",
+      "position": 8,
+      "kind": "open",
+      "automations": []
+    },
+    "request": {
+      "name": "Выезд на замер",
+      "kind": "open"
+    }
+  },
+  "POST /pipelines/{pipeline_id}/stages/order": {
+    "status": 200,
+    "response": {
+      "id": 1,
+      "name": "Продажи",
+      "position": 0,
+      "stages": [
+        {
+          "id": 1,
+          "name": "Заявка",
+          "position": 0,
+          "kind": "open",
+          "automations": []
+        },
+        {
+          "id": 2,
+          "name": "Замер или осмотр",
+          "position": 1,
+          "kind": "open",
+          "automations": []
+        },
+        {
+          "id": 3,
+          "name": "Смета и КП",
+          "position": 2,
+          "kind": "open",
+          "automations": []
+        },
+        {
+          "id": 4,
+          "name": "Договор подписан",
+          "position": 3,
+          "kind": "open",
+          "automations": [
+            {
+              "id": 1,
+              "action": "create_project",
+              "params": {}
+            },
+            {
+              "id": 2,
+              "action": "create_tasks",
+              "params": {
+                "tasks": [
+                  {
+                    "title": "Собрать пакет документов по объекту",
+                    "assignee": "responsible",
+                    "days": 2
+                  },
+                  {
+                    "title": "Составить список закупок",
+                    "assignee": "responsible",
+                    "days": 3
+                  }
+                ]
+              }
+            },
+            {
+              "id": 3,
+              "action": "notify",
+              "params": {
+                "text": "Договор подписан: {deal}, {amount} ₽"
+              }
+            }
+          ]
+        },
+        {
+          "id": 5,
+          "name": "Объект в работе",
+          "position": 4,
+          "kind": "open",
+          "automations": []
+        },
+        {
+          "id": 6,
+          "name": "Сдача",
+          "position": 5,
+          "kind": "open",
+          "automations": []
+        },
+        {
+          "id": 7,
+          "name": "Оплачено",
+          "position": 6,
+          "kind": "won",
+          "automations": []
+        },
+        {
+          "id": 8,
+          "name": "Отказ",
+          "position": 7,
+          "kind": "lost",
+          "automations": []
+        },
+        {
+          "id": 13,
+          "name": "Замер и смета",
+          "position": 8,
+          "kind": "open",
+          "automations": []
+        }
+      ]
+    },
+    "request": {
+      "ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        13
+      ]
+    }
+  },
+  "POST /plan-items/{item_id}/receive": {
+    "status": 200,
+    "response": {
+      "id": 1,
+      "title": "Аванс 30%",
+      "due_date": "2026-03-10",
+      "amount": 1350000.0,
+      "received": 1000000.0,
+      "remaining": 350000.0,
+      "status": "overdue",
+      "received_on": "2026-10-28",
+      "note": "По счёту 1"
+    },
+    "request": {
+      "amount": 1000000
+    }
+  },
+  "POST /proj-docs/{doc_id}/release": {
+    "status": 200,
+    "response": {
+      "id": 1,
+      "project_id": 1,
+      "title": "Раздел КР, фундаментная плита",
+      "section": "КР",
+      "filename": "kr.pdf",
+      "version": 1,
+      "status": "in_work",
+      "created_by": "Иван Петров",
+      "created_at": "2026-01-15T10:30:00",
+      "released_at": "2026-01-15T10:30:00",
+      "released_by": "Иван Петров",
+      "url": "/proj-docs/1/file",
+      "active_visa_id": null,
+      "visas": [
+        {
+          "id": 1,
+          "label": "Главный инженер",
+          "side": "staff",
+          "decision": "approved",
+          "comment": "Узлы проверены",
+          "decided_by": "Иван Петров",
+          "decided_at": "2026-01-15T10:30:00",
+          "user_id": null
+        },
+        {
+          "id": 2,
+          "label": "Заказчик",
+          "side": "customer",
+          "decision": "approved",
+          "comment": "Согласовано",
+          "decided_by": "Анна",
+          "decided_at": "2026-01-15T10:30:00",
+          "user_id": null
+        }
+      ]
+    }
+  },
+  "POST /proj-docs/{doc_id}/version": {
+    "status": 201,
+    "response": {
+      "id": 1,
+      "project_id": 1,
+      "title": "Раздел КР, фундаментная плита",
+      "section": "КР",
+      "filename": "kr-v2.pdf",
+      "version": 2,
+      "status": "on_review",
+      "created_by": "Иван Петров",
+      "created_at": "2026-01-15T10:30:00",
+      "released_at": null,
+      "released_by": "",
+      "url": "/proj-docs/1/file",
+      "active_visa_id": 3,
+      "visas": [
+        {
+          "id": 3,
+          "label": "Главный инженер",
+          "side": "staff",
+          "decision": "pending",
+          "comment": "",
+          "decided_by": "",
+          "decided_at": null,
+          "user_id": null
+        },
+        {
+          "id": 4,
+          "label": "Заказчик",
+          "side": "customer",
+          "decision": "pending",
+          "comment": "",
+          "decided_by": "",
+          "decided_at": null,
+          "user_id": null
+        }
+      ]
+    }
+  },
+  "POST /proj-docs/{doc_id}/visas/{visa_id}/decide": {
+    "status": 200,
+    "response": {
+      "id": 1,
+      "project_id": 1,
+      "title": "Раздел КР, фундаментная плита",
+      "section": "КР",
+      "filename": "kr.pdf",
+      "version": 1,
+      "status": "on_review",
+      "created_by": "Иван Петров",
+      "created_at": "2026-01-15T10:30:00",
+      "released_at": null,
+      "released_by": "",
+      "url": "/proj-docs/1/file",
+      "active_visa_id": 2,
+      "visas": [
+        {
+          "id": 1,
+          "label": "Главный инженер",
+          "side": "staff",
+          "decision": "approved",
+          "comment": "Узлы проверены",
+          "decided_by": "Иван Петров",
+          "decided_at": "2026-01-15T10:30:00",
+          "user_id": null
+        },
+        {
+          "id": 2,
+          "label": "Заказчик",
+          "side": "customer",
+          "decision": "pending",
+          "comment": "",
+          "decided_by": "",
+          "decided_at": null,
+          "user_id": null
+        }
+      ]
+    },
+    "request": {
+      "decision": "approved",
+      "comment": "Узлы проверены"
+    }
+  },
+  "POST /projects": {
+    "status": 201,
+    "response": {
+      "name": "Дом на Лесной",
+      "address": "Екатеринбург, ул. Лесная, 5",
+      "status": "in_progress",
+      "start_date": "2026-03-01",
+      "end_date": null,
+      "contract_value": 0.0,
+      "manager_id": null,
+      "foreman_id": null,
+      "id": 1,
+      "is_demo": false
+    },
+    "request": {
+      "name": "Дом на Лесной",
+      "address": "Екатеринбург, ул. Лесная, 5",
+      "status": "in_progress",
+      "start_date": "2026-03-01"
+    }
+  },
+  "POST /projects/{project_id}/chat": {
+    "status": 201,
+    "response": {
+      "id": 1,
+      "side": "staff",
+      "author": "Иван Петров",
+      "body": "Завтра привезём арматуру, будьте на объекте с 9 утра",
+      "created_at": "2026-01-15T10:30:00"
+    },
+    "request": {
+      "body": "Завтра привезём арматуру, будьте на объекте с 9 утра"
+    }
+  },
+  "POST /projects/{project_id}/chat/seen": {
+    "status": 204,
+    "request": {
+      "last_id": 2
+    }
+  },
+  "POST /projects/{project_id}/contracts": {
+    "status": 201,
+    "response": {
+      "title": "Договор поставки кирпича",
+      "counterparty_id": 1,
+      "amount": 480000.0,
+      "status": "signed",
+      "due_date": "2026-06-30",
+      "id": 1,
+      "project_id": 1
+    },
+    "request": {
+      "title": "Договор поставки кирпича",
+      "counterparty_id": 1,
+      "amount": 480000,
+      "status": "signed",
+      "due_date": "2026-06-30"
+    }
+  },
+  "POST /projects/{project_id}/customer-link": {
+    "status": 200,
+    "response": {
+      "token": "Xk2b9TqLw0pVnA7rYc3dEg",
+      "path": "/customer.html?t=Xk2b9TqLw0pVnA7rYc3dEg",
+      "url": ""
+    }
+  },
+  "POST /projects/{project_id}/documents": {
+    "status": 201,
+    "response": {
+      "id": 1,
+      "project_id": 1,
+      "counterparty_id": 1,
+      "assignee_id": null,
+      "contract_id": null,
+      "title": "Счёт на кирпич № 17",
+      "created_by": 1,
+      "number": "17",
+      "amount": 42000.0,
+      "paid_amount": 0.0,
+      "pay_status": "",
+      "doc_type": "invoice",
+      "category": "",
+      "status": "draft",
+      "due_date": null,
+      "version": 1,
+      "overdue": false,
+      "created_at": "2026-01-15T10:30:00"
+    },
+    "request_form": {
+      "title": "Счёт на кирпич № 17",
+      "doc_type": "invoice",
+      "number": "17",
+      "amount": "42000",
+      "counterparty_id": "1"
+    }
+  },
+  "POST /projects/{project_id}/estimates": {
+    "status": 201,
+    "response": {
+      "id": 1,
+      "project_id": 1,
+      "title": "Коробка дома",
+      "version": 1,
+      "status": "draft",
+      "markup_pct": 10.0,
+      "discount_pct": 5.0,
+      "note": "",
+      "parent_id": null,
+      "created_by": "Иван Петров",
+      "approved_by": "",
+      "approved_at": null,
+      "created_at": "2026-01-15T10:30:00",
+      "items_count": 2,
+      "by_section": {
+        "materials": 208000.0,
+        "work": 180000.0,
+        "equipment": 0.0,
+        "transport": 0.0,
+        "subcontract": 0.0,
+        "other": 0.0
+      },
+      "subtotal": 388000.0,
+      "markup": 38800.0,
+      "discount": 21340.0,
+      "extra": 0.0,
+      "total": 405460.0,
+      "items": [
+        {
+          "id": 1,
+          "section": "materials",
+          "title": "Бетон В25",
+          "quantity": 40.0,
+          "unit": "м3",
+          "price": 5200.0,
+          "sum": 208000.0,
+          "material_id": 1
+        },
+        {
+          "id": 2,
+          "section": "work",
+          "title": "Монтаж опалубки",
+          "quantity": 1.0,
+          "unit": "компл",
+          "price": 180000.0,
+          "sum": 180000.0,
+          "material_id": null
+        }
+      ]
+    },
+    "request": {
+      "title": "Коробка дома",
+      "markup_pct": 10,
+      "discount_pct": 5,
+      "items": [
+        {
+          "section": "materials",
+          "title": "Бетон В25",
+          "quantity": 40,
+          "unit": "м3",
+          "price": 5200,
+          "material_id": 1
+        },
+        {
+          "section": "work",
+          "title": "Монтаж опалубки",
+          "quantity": 1,
+          "unit": "компл",
+          "price": 180000
+        }
+      ]
+    }
+  },
+  "POST /projects/{project_id}/inspections": {
+    "status": 201,
+    "response": {
+      "id": 1,
+      "project_id": 1,
+      "stage_id": 7,
+      "stage_name": "Фундамент",
+      "status": "requested",
+      "requested_by": "Иван Петров",
+      "inspector": "",
+      "scheduled_date": null,
+      "inspected_at": null,
+      "notes": "Плита готова",
+      "fix_by": null,
+      "previous_id": null,
+      "created_at": "2026-01-15T10:30:00",
+      "remarks": [],
+      "all_fixed": false
+    },
+    "request": {
+      "stage_id": 7,
+      "notes": "Плита готова"
+    }
+  },
+  "POST /projects/{project_id}/material-requests": {
+    "status": 201,
+    "response": {
+      "id": 1,
+      "project_id": 1,
+      "project_name": "Дом на Лесной",
+      "material_id": 1,
+      "item": "Цемент М500",
+      "quantity": 30.0,
+      "unit": "меш",
+      "issued": 0.0,
+      "remaining": 30.0,
+      "needed_by": "2026-04-01",
+      "reason": "Армопояс",
+      "status": "new",
+      "purchase_id": null,
+      "created_by": "Иван Петров",
+      "created_at": "2026-01-15T10:30:00",
+      "in_stock": 100.0,
+      "shortage": 0.0,
+      "overdue": true
+    },
+    "request": {
+      "material_id": 1,
+      "quantity": 30,
+      "unit": "меш",
+      "needed_by": "2026-04-01",
+      "reason": "Армопояс"
+    }
+  },
+  "POST /projects/{project_id}/plan-items": {
+    "status": 201,
+    "response": {
+      "id": 1,
+      "title": "Аванс 30%",
+      "due_date": "2026-03-10",
+      "amount": 1350000.0,
+      "received": 0.0,
+      "remaining": 1350000.0,
+      "status": "overdue",
+      "received_on": null,
+      "note": ""
+    },
+    "request": {
+      "title": "Аванс 30%",
+      "due_date": "2026-03-10",
+      "amount": 1350000
+    }
+  },
+  "POST /projects/{project_id}/proj-docs": {
+    "status": 201,
+    "response": {
+      "id": 1,
+      "project_id": 1,
+      "title": "Раздел КР, фундаментная плита",
+      "section": "КР",
+      "filename": "kr.pdf",
+      "version": 1,
+      "status": "on_review",
+      "created_by": "Иван Петров",
+      "created_at": "2026-01-15T10:30:00",
+      "released_at": null,
+      "released_by": "",
+      "url": "/proj-docs/1/file",
+      "active_visa_id": 1,
+      "visas": [
+        {
+          "id": 1,
+          "label": "Главный инженер",
+          "side": "staff",
+          "decision": "pending",
+          "comment": "",
+          "decided_by": "",
+          "decided_at": null,
+          "user_id": null
+        },
+        {
+          "id": 2,
+          "label": "Заказчик",
+          "side": "customer",
+          "decision": "pending",
+          "comment": "",
+          "decided_by": "",
+          "decided_at": null,
+          "user_id": null
+        }
+      ]
+    },
+    "request_form": {
+      "title": "Раздел КР, фундаментная плита",
+      "section": "КР",
+      "chain": "[{\"label\": \"Главный инженер\"}, {\"label\": \"Заказчик\", \"side\": \"customer\"}]"
+    }
+  },
+  "POST /projects/{project_id}/purchases": {
+    "status": 201,
+    "response": {
+      "item": "Арматура А500, 12 мм",
+      "quantity": 2.5,
+      "unit": "т",
+      "amount": 175000.0,
+      "status": "ordered",
+      "contract_id": null,
+      "counterparty_id": 1,
+      "id": 1,
+      "project_id": 1
+    },
+    "request": {
+      "item": "Арматура А500, 12 мм",
+      "quantity": 2.5,
+      "unit": "т",
+      "amount": 175000,
+      "status": "ordered",
+      "counterparty_id": 1
+    }
+  },
+  "POST /projects/{project_id}/purchases/import": {
+    "status": 200,
+    "response": {
+      "columns": {
+        "supplier": "0",
+        "item": "1",
+        "quantity": "2",
+        "unit": "3",
+        "amount": "4"
+      },
+      "rows": 1,
+      "created": 0,
+      "skipped": 0,
+      "preview": [
+        {
+          "item": "Кирпич М150",
+          "quantity": 1000.0,
+          "unit": "шт",
+          "amount": 42000.0,
+          "supplier": "ООО Кирпичный завод"
+        }
+      ],
+      "dry_run": true
+    },
+    "query": {
+      "dry_run": "true"
+    }
+  },
+  "POST /projects/{project_id}/reports": {
+    "status": 201,
+    "response": {
+      "id": 1,
+      "stage_id": 7,
+      "kind": "photo",
+      "caption": "Армирование плиты",
+      "author": "Иван Петров",
+      "created_at": "2026-01-15T10:30:00",
+      "url": "/reports/1/file"
+    },
+    "request_form": {
+      "stage_id": "7",
+      "caption": "Армирование плиты"
+    }
+  },
+  "POST /projects/{project_id}/site-tasks": {
+    "status": 201,
+    "response": {
+      "id": 1,
+      "kind": "task",
+      "side": "customer",
+      "source": "staff",
+      "title": "Согласовать цвет кровли",
+      "note": "",
+      "author": "Иван Петров",
+      "due_date": "2026-04-10",
+      "done": false,
+      "done_at": null,
+      "overdue": true,
+      "status": "new",
+      "priority": "normal",
+      "assignee_id": null,
+      "assignee_name": "",
+      "start_date": null,
+      "reason": "",
+      "requires_review": false,
+      "stage_id": null
+    },
+    "request": {
+      "title": "Согласовать цвет кровли",
+      "kind": "task",
+      "side": "customer",
+      "due_date": "2026-04-10"
+    }
+  },
+  "POST /projects/{project_id}/stages": {
+    "status": 201,
+    "response": {
+      "id": 7,
+      "project_id": 1,
+      "name": "Фундамент",
+      "start_date": "2026-03-01",
+      "end_date": "2026-03-21",
+      "percent": 40,
+      "status": "in_progress",
+      "overdue": true,
+      "note": "Залили плиту",
+      "delay_reason": "",
+      "delay_days": 221,
+      "forecast_end": "2026-11-09",
+      "blocked_by": null,
+      "accepted": false,
+      "accepted_at": null,
+      "inspection": null,
+      "depends_on_id": null,
+      "responsible_id": null,
+      "responsible_name": "",
+      "conflict": false,
+      "needs_reason": true
+    },
+    "request": {
+      "name": "Фундамент",
+      "start_date": "2026-03-01",
+      "end_date": "2026-03-21",
+      "percent": 40,
+      "note": "Залили плиту"
+    }
+  },
+  "POST /projects/{project_id}/stages/template": {
+    "status": 201,
+    "response": {
+      "stages": [
+        {
+          "id": 1,
+          "project_id": 2,
+          "name": "Фундамент",
+          "start_date": "2026-10-28",
+          "end_date": "2026-11-17",
+          "percent": 0,
+          "status": "not_started",
+          "overdue": false,
+          "note": "",
+          "delay_reason": "",
+          "delay_days": 0,
+          "forecast_end": "2026-11-17",
+          "blocked_by": null,
+          "accepted": false,
+          "accepted_at": null,
+          "inspection": null,
+          "depends_on_id": null,
+          "responsible_id": null,
+          "responsible_name": "",
+          "conflict": false,
+          "needs_reason": false
+        },
+        {
+          "id": 2,
+          "project_id": 2,
+          "name": "Стены и перекрытия",
+          "start_date": "2026-11-18",
+          "end_date": "2026-12-22",
+          "percent": 0,
+          "status": "not_started",
+          "overdue": false,
+          "note": "",
+          "delay_reason": "",
+          "delay_days": 0,
+          "forecast_end": "2026-12-22",
+          "blocked_by": "Фундамент",
+          "accepted": false,
+          "accepted_at": null,
+          "inspection": null,
+          "depends_on_id": 1,
+          "responsible_id": null,
+          "responsible_name": "",
+          "conflict": false,
+          "needs_reason": false
+        },
+        {
+          "id": 3,
+          "project_id": 2,
+          "name": "Кровля",
+          "start_date": "2026-12-23",
+          "end_date": "2027-01-05",
+          "percent": 0,
+          "status": "not_started",
+          "overdue": false,
+          "note": "",
+          "delay_reason": "",
+          "delay_days": 0,
+          "forecast_end": "2027-01-05",
+          "blocked_by": "Стены и перекрытия",
+          "accepted": false,
+          "accepted_at": null,
+          "inspection": null,
+          "depends_on_id": 2,
+          "responsible_id": null,
+          "responsible_name": "",
+          "conflict": false,
+          "needs_reason": false
+        },
+        {
+          "id": 4,
+          "project_id": 2,
+          "name": "Окна и двери",
+          "start_date": "2027-01-06",
+          "end_date": "2027-01-12",
+          "percent": 0,
+          "status": "not_started",
+          "overdue": false,
+          "note": "",
+          "delay_reason": "",
+          "delay_days": 0,
+          "forecast_end": "2027-01-12",
+          "blocked_by": "Кровля",
+          "accepted": false,
+          "accepted_at": null,
+          "inspection": null,
+          "depends_on_id": 3,
+          "responsible_id": null,
+          "responsible_name": "",
+          "conflict": false,
+          "needs_reason": false
+        },
+        {
+          "id": 5,
+          "project_id": 2,
+          "name": "Инженерные сети",
+          "start_date": "2027-01-13",
+          "end_date": "2027-02-02",
+          "percent": 0,
+          "status": "not_started",
+          "overdue": false,
+          "note": "",
+          "delay_reason": "",
+          "delay_days": 0,
+          "forecast_end": "2027-02-02",
+          "blocked_by": "Окна и двери",
+          "accepted": false,
+          "accepted_at": null,
+          "inspection": null,
+          "depends_on_id": 4,
+          "responsible_id": null,
+          "responsible_name": "",
+          "conflict": false,
+          "needs_reason": false
+        },
+        {
+          "id": 6,
+          "project_id": 2,
+          "name": "Отделка",
+          "start_date": "2027-02-03",
+          "end_date": "2027-03-02",
+          "percent": 0,
+          "status": "not_started",
+          "overdue": false,
+          "note": "",
+          "delay_reason": "",
+          "delay_days": 0,
+          "forecast_end": "2027-03-02",
+          "blocked_by": "Инженерные сети",
+          "accepted": false,
+          "accepted_at": null,
+          "inspection": null,
+          "depends_on_id": 5,
+          "responsible_id": null,
+          "responsible_name": "",
+          "conflict": false,
+          "needs_reason": false
+        }
+      ],
+      "overall": 0,
+      "customer_token": null,
+      "planned_end": "2027-03-02",
+      "forecast_end": "2027-03-02",
+      "deviation_days": 0
+    }
+  },
+  "POST /projects/{project_id}/stages/{stage_id}/shift": {
+    "status": 200,
+    "response": {
+      "stages": [
+        {
+          "id": 1,
+          "project_id": 2,
+          "name": "Фундамент",
+          "start_date": "2026-10-28",
+          "end_date": "2026-11-17",
+          "percent": 0,
+          "status": "not_started",
+          "overdue": false,
+          "note": "",
+          "delay_reason": "",
+          "delay_days": 0,
+          "forecast_end": "2026-11-17",
+          "blocked_by": null,
+          "accepted": false,
+          "accepted_at": null,
+          "inspection": null,
+          "depends_on_id": null,
+          "responsible_id": null,
+          "responsible_name": "",
+          "conflict": false,
+          "needs_reason": false
+        },
+        {
+          "id": 2,
+          "project_id": 2,
+          "name": "Стены и перекрытия",
+          "start_date": "2026-11-25",
+          "end_date": "2026-12-29",
+          "percent": 0,
+          "status": "not_started",
+          "overdue": false,
+          "note": "",
+          "delay_reason": "",
+          "delay_days": 0,
+          "forecast_end": "2026-12-29",
+          "blocked_by": "Фундамент",
+          "accepted": false,
+          "accepted_at": null,
+          "inspection": null,
+          "depends_on_id": 1,
+          "responsible_id": null,
+          "responsible_name": "",
+          "conflict": false,
+          "needs_reason": false
+        },
+        {
+          "id": 3,
+          "project_id": 2,
+          "name": "Кровля",
+          "start_date": "2026-12-30",
+          "end_date": "2027-01-12",
+          "percent": 0,
+          "status": "not_started",
+          "overdue": false,
+          "note": "",
+          "delay_reason": "",
+          "delay_days": 0,
+          "forecast_end": "2027-01-12",
+          "blocked_by": "Стены и перекрытия",
+          "accepted": false,
+          "accepted_at": null,
+          "inspection": null,
+          "depends_on_id": 2,
+          "responsible_id": null,
+          "responsible_name": "",
+          "conflict": false,
+          "needs_reason": false
+        },
+        {
+          "id": 4,
+          "project_id": 2,
+          "name": "Окна и двери",
+          "start_date": "2027-01-13",
+          "end_date": "2027-01-19",
+          "percent": 0,
+          "status": "not_started",
+          "overdue": false,
+          "note": "",
+          "delay_reason": "",
+          "delay_days": 0,
+          "forecast_end": "2027-01-19",
+          "blocked_by": "Кровля",
+          "accepted": false,
+          "accepted_at": null,
+          "inspection": null,
+          "depends_on_id": 3,
+          "responsible_id": null,
+          "responsible_name": "",
+          "conflict": false,
+          "needs_reason": false
+        },
+        {
+          "id": 5,
+          "project_id": 2,
+          "name": "Инженерные сети",
+          "start_date": "2027-01-20",
+          "end_date": "2027-02-09",
+          "percent": 0,
+          "status": "not_started",
+          "overdue": false,
+          "note": "",
+          "delay_reason": "",
+          "delay_days": 0,
+          "forecast_end": "2027-02-09",
+          "blocked_by": "Окна и двери",
+          "accepted": false,
+          "accepted_at": null,
+          "inspection": null,
+          "depends_on_id": 4,
+          "responsible_id": null,
+          "responsible_name": "",
+          "conflict": false,
+          "needs_reason": false
+        },
+        {
+          "id": 6,
+          "project_id": 2,
+          "name": "Отделка",
+          "start_date": "2027-02-10",
+          "end_date": "2027-03-09",
+          "percent": 0,
+          "status": "not_started",
+          "overdue": false,
+          "note": "",
+          "delay_reason": "",
+          "delay_days": 0,
+          "forecast_end": "2027-03-09",
+          "blocked_by": "Инженерные сети",
+          "accepted": false,
+          "accepted_at": null,
+          "inspection": null,
+          "depends_on_id": 5,
+          "responsible_id": null,
+          "responsible_name": "",
+          "conflict": false,
+          "needs_reason": false
+        }
+      ],
+      "overall": 0,
+      "customer_token": null,
+      "planned_end": "2027-03-09",
+      "forecast_end": "2027-03-09",
+      "deviation_days": 0
+    },
+    "request": {
+      "days": 7
+    }
+  },
+  "POST /public/customer/{token}/chat": {
+    "status": 201,
+    "response": {
+      "id": 2,
+      "side": "customer",
+      "author": "Анна",
+      "body": "Хорошо, буду к девяти",
+      "created_at": "2026-01-15T10:30:00"
+    },
+    "request": {
+      "body": "Хорошо, буду к девяти",
+      "name": "Анна"
+    }
+  },
+  "POST /public/customer/{token}/docs/{doc_id}/visas/{visa_id}/decide": {
+    "status": 200,
+    "response": {
+      "id": 1,
+      "project_id": 1,
+      "title": "Раздел КР, фундаментная плита",
+      "section": "КР",
+      "filename": "kr.pdf",
+      "version": 1,
+      "status": "approved",
+      "created_by": "Иван Петров",
+      "created_at": "2026-01-15T10:30:00",
+      "released_at": null,
+      "released_by": "",
+      "url": "/public/customer/Xk2b9TqLw0pVnA7rYc3dEg/docs/1/file",
+      "active_visa_id": null,
+      "visas": [
+        {
+          "id": 1,
+          "label": "Главный инженер",
+          "side": "staff",
+          "decision": "approved",
+          "comment": "Узлы проверены",
+          "decided_by": "Иван Петров",
+          "decided_at": "2026-01-15T10:30:00"
+        },
+        {
+          "id": 2,
+          "label": "Заказчик",
+          "side": "customer",
+          "decision": "approved",
+          "comment": "Согласовано",
+          "decided_by": "Анна",
+          "decided_at": "2026-01-15T10:30:00"
+        }
+      ]
+    },
+    "request": {
+      "decision": "approved",
+      "name": "Анна",
+      "comment": "Согласовано"
+    }
+  },
+  "POST /public/customer/{token}/tasks": {
+    "status": 201,
+    "response": {
+      "id": 3,
+      "kind": "task",
+      "side": "contractor",
+      "source": "customer",
+      "title": "Можно сдвинуть окна левее?",
+      "note": "",
+      "author": "Анна",
+      "due_date": null,
+      "done": false,
+      "done_at": null,
+      "overdue": false
+    },
+    "request": {
+      "title": "Можно сдвинуть окна левее?",
+      "author": "Анна"
+    }
+  },
+  "POST /public/customer/{token}/tasks/{task_id}/done": {
+    "status": 200,
+    "response": {
+      "id": 4,
+      "kind": "task",
+      "side": "customer",
+      "source": "staff",
+      "title": "Выбрать плитку",
+      "note": "",
+      "author": "Иван Петров",
+      "due_date": null,
+      "done": true,
+      "done_at": "2026-01-15T10:30:00",
+      "overdue": false
+    }
+  },
+  "POST /public/leads/{key}": {
+    "status": 202,
+    "response": {
+      "ok": true
+    },
+    "request": {
+      "name": "Олег",
+      "phone": "+7 900 111-22-33",
+      "message": "Хочу баню 6х4"
+    }
+  },
+  "POST /public/offers/{token}/accept": {
+    "status": 200,
+    "response": {
+      "ok": true,
+      "accepted_at": "2026-01-15T10:30:00",
+      "already": false
+    },
+    "request": {
+      "name": "Анна",
+      "comment": "Согласна, жду звонка"
+    }
+  },
+  "POST /purchases/{purchase_id}/receive": {
+    "status": 201,
+    "response": {
+      "material_id": 1,
+      "movement": {
+        "id": 4,
+        "kind": "in",
+        "quantity": 190.0,
+        "price": 430.0,
+        "amount": 81700.0,
+        "project_id": null,
+        "project_name": "",
+        "counterparty_id": null,
+        "doc_number": "",
+        "note": "Закупка №2",
+        "moved_on": "2026-10-28",
+        "created_by": "Иван Петров",
+        "request_id": null,
+        "purchase_id": 2
+      },
+      "stock": {
+        "id": 1,
+        "name": "Цемент М500",
+        "unit": "меш",
+        "min_stock": 40.0,
+        "active": true,
+        "stock": 250.0,
+        "reserved": 190.0,
+        "available": 60.0,
+        "avg_price": 426.55172413793105,
+        "value": 106637.93103448275,
+        "low": false
+      }
+    },
+    "request": {
+      "price": 430
+    }
+  },
+  "POST /site-tasks/{task_id}/status": {
+    "status": 200,
+    "response": {
+      "id": 5,
+      "kind": "task",
+      "side": "contractor",
+      "source": "staff",
+      "title": "Залить армопояс",
+      "note": "",
+      "author": "Иван Петров",
+      "due_date": null,
+      "done": false,
+      "done_at": null,
+      "overdue": false,
+      "status": "in_progress",
+      "priority": "high",
+      "assignee_id": 2,
+      "assignee_name": "Пётр Сидоров",
+      "start_date": null,
+      "reason": "",
+      "requires_review": true,
+      "stage_id": null
+    },
+    "request": {
+      "status": "in_progress"
+    }
+  },
+  "POST /team": {
+    "status": 201,
+    "response": {
+      "id": 2,
+      "email": "foreman@example.com",
+      "name": "Пётр Сидоров",
+      "role": "foreman"
+    },
+    "request": {
+      "email": "foreman@example.com",
+      "name": "Пётр Сидоров",
+      "password": "Kirpich-2026-Dom",
+      "role": "foreman"
+    }
+  },
+  "POST /team/{user_id}/password": {
+    "status": 204,
+    "request": {
+      "password": "Novyj-Parol-2027"
+    }
+  },
+  "POST /telegram/link": {
+    "status": 200,
+    "response": {
+      "link": "https://t.me/stroy_bot?start=Xk2b9TqLw0pVnA7rYc3dEg"
+    },
+    "note": "Форма ответа взята из кода: на тестовом сервере бот не настроен."
+  },
+  "POST /todos": {
+    "status": 201,
+    "response": {
+      "id": 1,
+      "title": "Позвонить заказчику",
+      "assignee_id": 1,
+      "due_date": "2026-11-05",
+      "done": false,
+      "deal_id": 1,
+      "project_id": null,
+      "overdue": false
+    },
+    "request": {
+      "title": "Позвонить заказчику",
+      "due_date": "2026-11-05",
+      "deal_id": 1
+    }
+  },
+  "POST /trash/{kind}/{item_id}/restore": {
+    "status": 204
+  },
+  "POST /workers": {
+    "status": 201,
+    "response": {
+      "id": 1,
+      "name": "Олег Иванов",
+      "position": "Плотник",
+      "active": true,
+      "hourly_rate": 400.0
+    },
+    "request": {
+      "name": "Олег Иванов",
+      "position": "Плотник",
+      "hourly_rate": 400
+    }
+  },
+  "PUT /analytics/goal": {
+    "status": 200,
+    "response": {
+      "month": "2026-11",
+      "amount": 10000000.0,
+      "won_sum": 0.0,
+      "won_count": 0,
+      "progress": 0
+    },
+    "request": {
+      "month": "2026-11",
+      "amount": 10000000
+    }
+  },
+  "PUT /company": {
+    "status": 200,
+    "response": {
+      "name": "ДомоСтрой",
+      "phone": "+7 343 000-00-00",
+      "email": "info@domostroy.example",
+      "details": "ООО «ДомоСтрой», ИНН 6670000000"
+    },
+    "request": {
+      "phone": "+7 343 000-00-00",
+      "email": "info@domostroy.example",
+      "details": "ООО «ДомоСтрой», ИНН 6670000000"
+    }
+  },
+  "PUT /deals/{deal_id}/offer": {
+    "status": 200,
+    "response": {
+      "id": 1,
+      "pipeline_id": 1,
+      "stage_id": 2,
+      "title": "Дом 120 м² для Анны Смирновой",
+      "counterparty_id": 2,
+      "amount": 3060000.0,
+      "responsible_id": 1,
+      "due_date": null,
+      "address": "Сысерть",
+      "project_id": null,
+      "is_demo": false,
+      "unsorted": false,
+      "source": "manual",
+      "state": "open",
+      "created_at": "2026-01-15T10:30:00",
+      "events": [
+        {
+          "id": 4,
+          "user_id": 1,
+          "kind": "note",
+          "text": "Расчёт стоимости изменён: 0 → 3 060 000 ₽",
+          "created_at": "2026-01-15T10:30:00"
+        },
+        {
+          "id": 3,
+          "user_id": 1,
+          "kind": "note",
+          "text": "Клиент просит смету до пятницы",
+          "created_at": "2026-01-15T10:30:00"
+        },
+        {
+          "id": 2,
+          "user_id": 1,
+          "kind": "moved",
+          "text": "Этап: «Заявка» → «Замер или осмотр»",
+          "created_at": "2026-01-15T10:30:00"
+        },
+        {
+          "id": 1,
+          "user_id": 1,
+          "kind": "created",
+          "text": "Сделка создана на этапе «Заявка»",
+          "created_at": "2026-01-15T10:30:00"
+        }
+      ],
+      "todos": [],
+      "items": [
+        {
+          "title": "Фундамент плитный",
+          "quantity": 1.0,
+          "unit": "компл",
+          "price": 900000.0,
+          "total": 900000.0
+        },
+        {
+          "title": "Стены из газобетона",
+          "quantity": 120.0,
+          "unit": "м²",
+          "price": 18000.0,
+          "total": 2160000.0
+        }
+      ],
+      "offer_note": "Цены действуют до конца месяца",
+      "offer_valid_until": "2026-12-31",
+      "offer_shared": false,
+      "offer_accepted_at": null
+    },
+    "request": {
+      "items": [
+        {
+          "title": "Фундамент плитный",
+          "quantity": 1,
+          "unit": "компл",
+          "price": 900000
+        },
+        {
+          "title": "Стены из газобетона",
+          "quantity": 120,
+          "unit": "м²",
+          "price": 18000
+        }
+      ],
+      "note": "Цены действуют до конца месяца",
+      "valid_until": "2026-12-31"
+    }
+  },
+  "PUT /estimates/{estimate_id}": {
+    "status": 200,
+    "response": {
+      "id": 1,
+      "project_id": 1,
+      "title": "Коробка дома",
+      "version": 1,
+      "status": "draft",
+      "markup_pct": 10.0,
+      "discount_pct": 5.0,
+      "note": "Первая версия",
+      "parent_id": null,
+      "created_by": "Иван Петров",
+      "approved_by": "",
+      "approved_at": null,
+      "created_at": "2026-01-15T10:30:00",
+      "items_count": 2,
+      "by_section": {
+        "materials": 208000.0,
+        "work": 180000.0,
+        "equipment": 0.0,
+        "transport": 0.0,
+        "subcontract": 0.0,
+        "other": 0.0
+      },
+      "subtotal": 388000.0,
+      "markup": 38800.0,
+      "discount": 21340.0,
+      "extra": 0.0,
+      "total": 405460.0,
+      "items": [
+        {
+          "id": 1,
+          "section": "materials",
+          "title": "Бетон В25",
+          "quantity": 40.0,
+          "unit": "м3",
+          "price": 5200.0,
+          "sum": 208000.0,
+          "material_id": 1
+        },
+        {
+          "id": 2,
+          "section": "work",
+          "title": "Монтаж опалубки",
+          "quantity": 1.0,
+          "unit": "компл",
+          "price": 180000.0,
+          "sum": 180000.0,
+          "material_id": null
+        }
+      ]
+    },
+    "request": {
+      "note": "Первая версия"
+    }
+  },
+  "PUT /projects/{project_id}/budget": {
+    "status": 200,
+    "response": {
+      "project": {
+        "id": 1,
+        "name": "Дом на Лесной",
+        "contract_value": 4500000.0
+      },
+      "revenue": {
+        "contract_value": 4500000.0,
+        "received": 0.0,
+        "receivable": 4500000.0,
+        "overdue_amount": 0.0,
+        "overdue_count": 0,
+        "scheduled_total": 0.0,
+        "next_payment": null,
+        "bank_in": 0.0
+      },
+      "budget": {
+        "planned_total": 2900000.0,
+        "fact_total": 184000.0,
+        "forecast_total": 2900000.0,
+        "remaining": 2716000.0,
+        "deviation": 0.0,
+        "used_percent": 6,
+        "over_budget": false,
+        "lines": [
+          {
+            "category": "materials",
+            "planned": 2000000.0,
+            "fact": 180400.0,
+            "committed": 0.0,
+            "forecast": 2000000.0,
+            "over": false
+          },
+          {
+            "category": "labor",
+            "planned": 900000.0,
+            "fact": 3600.0,
+            "committed": 0.0,
+            "forecast": 900000.0,
+            "over": false
+          },
+          {
+            "category": "subcontract",
+            "planned": 0.0,
+            "fact": 0.0,
+            "committed": 0.0,
+            "forecast": 0.0,
+            "over": false
+          },
+          {
+            "category": "equipment",
+            "planned": 0.0,
+            "fact": 0.0,
+            "committed": 0.0,
+            "forecast": 0.0,
+            "over": false
+          },
+          {
+            "category": "transport",
+            "planned": 0.0,
+            "fact": 0.0,
+            "committed": 0.0,
+            "forecast": 0.0,
+            "over": false
+          },
+          {
+            "category": "other",
+            "planned": 0.0,
+            "fact": 0.0,
+            "committed": 0.0,
+            "forecast": 0.0,
+            "over": false
+          }
+        ]
+      },
+      "result": {
+        "planned_margin": 1600000.0,
+        "forecast_margin": 1600000.0,
+        "forecast_margin_percent": 35.6
+      },
+      "sources": {
+        "receipts": 5400.0,
+        "purchases": 175000.0,
+        "labor": 3600.0,
+        "bank_out": 51999.0
+      },
+      "alerts": [],
+      "plan": []
+    },
+    "request": {
+      "contract_value": 4500000,
+      "lines": [
+        {
+          "category": "materials",
+          "planned": 2000000
+        },
+        {
+          "category": "labor",
+          "planned": 900000
+        }
+      ]
+    }
+  },
+  "PUT /projects/{project_id}/camera": {
+    "status": 200,
+    "response": {
+      "url": "https://cam.example.ru/live/123",
+      "label": "Въезд на участок",
+      "public": true
+    },
+    "request": {
+      "url": "https://cam.example.ru/live/123",
+      "label": "Въезд на участок",
+      "public": true
+    }
+  },
+  "PUT /stages/{stage_id}/automations": {
+    "status": 200,
+    "response": [
+      {
+        "id": 4,
+        "action": "notify",
+        "params": {
+          "text": "Сделка дошла до этапа «Замер и смета»"
+        }
+      },
+      {
+        "id": 5,
+        "action": "create_tasks",
+        "params": {
+          "tasks": [
+            {
+              "title": "Выехать на замер",
+              "assignee": "responsible",
+              "days": 2
+            }
+          ]
+        }
+      }
+    ],
+    "request": [
+      {
+        "action": "notify",
+        "params": {
+          "text": "Сделка дошла до этапа «Замер и смета»"
+        }
+      },
+      {
+        "action": "create_tasks",
+        "params": {
+          "tasks": [
+            {
+              "title": "Выехать на замер",
+              "assignee": "responsible",
+              "days": 2
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "PUT /timesheet": {
+    "status": 200,
+    "response": {
+      "worker_id": 1,
+      "project_id": 1,
+      "work_date": "2026-01-12",
+      "hours": 8.0
+    },
+    "request": {
+      "worker_id": 1,
+      "project_id": 1,
+      "work_date": "2026-01-12",
+      "hours": 8,
+      "note": "Опалубка"
+    }
+  }
+}

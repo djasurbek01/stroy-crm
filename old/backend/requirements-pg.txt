@@ -1,0 +1,3 @@
+# Нужен только для PostgreSQL (docker compose). Для SQLite не ставится.
+-r requirements.txt
+psycopg[binary]>=3.2

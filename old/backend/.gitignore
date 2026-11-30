@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+stroy.db
+.pytest_cache/
+storage/

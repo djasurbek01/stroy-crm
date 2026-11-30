@@ -1,0 +1,36 @@
+services:
+  db:
+    image: postgres:16
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: stroy
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?задайте DB_PASSWORD}
+      POSTGRES_DB: stroy
+    volumes:
+      - dbdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U stroy"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  app:
+    build:
+      context: .
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      STROY_ENV: production
+      STROY_SECRET: ${STROY_SECRET:?задайте STROY_SECRET}
+      STROY_DB: postgresql+psycopg://stroy:${DB_PASSWORD}@db:5432/stroy
+      STROY_STORAGE: /data/storage
+    volumes:
+      - files:/data
+    ports:
+      - "8000:8000"
+
+volumes:
+  dbdata:
+  files:
