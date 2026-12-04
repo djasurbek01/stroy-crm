@@ -27,6 +27,7 @@ class MailDiagnosis
             str_contains($text, 'getaddrinfo'), str_contains($text, 'name or service not known'), str_contains($text, 'no such host') => 'Не найден адрес почтового сервера: проверьте STROY_SMTP_HOST',
             str_contains($text, 'certificate'), str_contains($text, 'ssl'), str_contains($text, 'tls') => 'Ошибка шифрования: для порта 465 нужен SSL, для 587 — STARTTLS; проверьте пару хост/порт',
             str_contains($text, '535'), str_contains($text, 'authenticat'), str_contains($text, 'invalid user'), str_contains($text, 'password') => 'Почтовый сервер не принял логин или пароль: нужен пароль приложения (не обычный пароль) и полный адрес ящика в STROY_SMTP_USER',
+            str_contains($text, 'spam'), str_contains($text, '554') => 'Почтовый сервер принял письмо за спам и не отправил его. Если повторяется — подключите почту на своём домене (с SPF и DKIM)',
             str_contains($text, '553'), str_contains($text, '550'), str_contains($text, 'sender'), str_contains($text, 'from') => 'Почтовый сервер не разрешает отправку от этого адреса: STROY_SMTP_FROM должен совпадать со STROY_SMTP_USER',
             default => 'Почтовый сервер отказал в отправке',
         };

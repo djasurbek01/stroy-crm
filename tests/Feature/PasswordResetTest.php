@@ -41,7 +41,7 @@ class PasswordResetTest extends TestCase
     {
         $messages = $this->sent();
         $this->assertNotEmpty($messages, 'письмо не отправлено');
-        preg_match('/Код для нового пароля: (\d{6})/u', end($messages)->getOriginalMessage()->getTextBody(), $match);
+        preg_match('/Ваш код подтверждения: (\d{6})/u', end($messages)->getOriginalMessage()->getTextBody(), $match);
 
         return $match[1];
     }
@@ -54,8 +54,8 @@ class PasswordResetTest extends TestCase
         $this->postJson('/api/v1/auth/forgot', ['email' => 'Foreman@Example.com'])->assertStatus(202);
         $mail = $this->sent()[0]->getOriginalMessage();
         $this->assertSame('foreman@example.com', $mail->getTo()[0]->getAddress());
-        // ссылка полная, с адресом сайта, даже если STROY_BASE_URL не задан (берётся адрес запроса)
-        $this->assertMatchesRegularExpression('~https?://[^\s/]+/#/reset/[A-Za-z0-9]{43}~', $mail->getTextBody());
+        // в письме только код, без ссылок: письма со ссылкой на сброс почтовые фильтры режут как фишинг
+        $this->assertStringNotContainsString('http', $mail->getTextBody());
         $code = $this->lastCode();
 
         $this->postJson('/api/v1/auth/reset-code', ['email' => 'foreman@example.com', 'code' => $code, 'password' => 'new-pass-456', 'device_name' => 'Телефон'])
