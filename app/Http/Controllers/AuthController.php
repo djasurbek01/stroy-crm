@@ -240,11 +240,15 @@ class AuthController extends Controller
                 'user_id' => $user->id, 'token_hash' => hash('sha256', $token), 'code_hash' => hash('sha256', $user->id.':'.$code),
                 'expires_at' => now()->addSeconds(self::RESET_TTL),
             ]);
-            $link = config('stroy.base_url')."/#/reset/$token";
-            $body = "Здравствуйте, {$user->name}!\n\nКод для нового пароля: $code\n"
-                ."Введите его в приложении «Стройка» или на сайте. Код действует 1 час.\n\n"
-                ."Или откройте ссылку:\n$link\n\n"
-                .'Если вы не просили сброс, просто проигнорируйте это письмо — пароль останется прежним.';
+            // адрес сайта: из STROY_BASE_URL, а если он не задан — тот, на который пришёл запрос
+            $site = config('stroy.base_url') ?: rtrim($request->getSchemeAndHttpHost(), '/');
+            $link = "$site/#/reset/$token";
+            $body = "Здравствуйте, {$user->name}!\n\n"
+                ."Код для нового пароля: $code\n\n"
+                ."Введите этот код в приложении «Стройка» или на сайте на экране «Забыли пароль?». Код действует 1 час.\n\n"
+                ."Если вы на компьютере, можно просто перейти по ссылке и задать новый пароль на сайте:\n$link\n\n"
+                ."Если вы не просили новый пароль, ничего не делайте — пароль останется прежним.\n\n"
+                .'— Стройка, '.preg_replace('#^https?://#', '', $site);
             try {
                 Mail::raw($body, fn ($m) => $m->to($user->email)->from(self::mailFrom())->subject("Код для нового пароля: $code"));
                 // в лимит идут только ушедшие письма: сбой почты не должен лишать человека попыток

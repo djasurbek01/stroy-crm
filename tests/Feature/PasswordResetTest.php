@@ -19,7 +19,7 @@ class PasswordResetTest extends TestCase
     {
         parent::setUp();
         // письма складываются в память: так видно, что именно ушло
-        config(['mail.mailers.test' => ['transport' => 'array'], 'mail.default' => 'test', 'mail.from.address' => 'noreply@stroyka.test', 'stroy.smtp_host' => '', 'stroy.smtp_from' => '']);
+        config(['mail.mailers.test' => ['transport' => 'array'], 'mail.default' => 'test', 'mail.from.address' => 'noreply@stroyka.test', 'stroy.smtp_host' => '', 'stroy.smtp_from' => '', 'stroy.base_url' => '']);
         $ownerToken = $this->postJson('/api/v1/auth/register', [
             'email' => 'boss@example.com', 'password' => 'secret-pass-123', 'name' => 'Анна Владелец', 'org_name' => 'СтройДом', 'device_name' => 'Телефон',
         ])->assertCreated()->json('token');
@@ -54,7 +54,8 @@ class PasswordResetTest extends TestCase
         $this->postJson('/api/v1/auth/forgot', ['email' => 'Foreman@Example.com'])->assertStatus(202);
         $mail = $this->sent()[0]->getOriginalMessage();
         $this->assertSame('foreman@example.com', $mail->getTo()[0]->getAddress());
-        $this->assertStringContainsString('#/reset/', $mail->getTextBody());
+        // ссылка полная, с адресом сайта, даже если STROY_BASE_URL не задан (берётся адрес запроса)
+        $this->assertMatchesRegularExpression('~https?://[^\s/]+/#/reset/[A-Za-z0-9]{43}~', $mail->getTextBody());
         $code = $this->lastCode();
 
         $this->postJson('/api/v1/auth/reset-code', ['email' => 'foreman@example.com', 'code' => $code, 'password' => 'new-pass-456', 'device_name' => 'Телефон'])
