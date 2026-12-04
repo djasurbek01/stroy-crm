@@ -225,11 +225,18 @@ class AuthController extends Controller
         RateLimit::check('forgot:ip', $ip, 10, 3600);
         RateLimit::hit('forgot:ip', $ip);
         $user = User::where('email', $email)->first();
-        if ($user !== null && self::mailConfigured() && RateLimit::count('forgot:email', $email, 3600) < 3) {
-            RateLimit::hit('forgot:email', $email);
+        // Посетителю ответ всегда один и тот же; почему письмо не ушло — только в журнал сервера (адрес скрыт).
+        $masked = mb_substr($email, 0, 2).'***'.mb_strstr($email, '@');
+        if ($user === null) {
+            Log::info("forgot: адреса $masked нет среди пользователей — письмо не отправлялось");
+        } elseif (! self::mailConfigured()) {
+            Log::warning('forgot: почта на сервере не настроена (STROY_SMTP_*) — письмо не отправлялось');
+        } elseif (RateLimit::count('forgot:email', $email, 3600) >= 3) {
+            Log::info("forgot: для $masked уже отправлено 3 письма за час — новое не отправлялось");
+        } else {
             $token = Str::random(43);
             $code = (string) random_int(100000, 999999);
-            PasswordReset::create([
+            $reset = PasswordReset::create([
                 'user_id' => $user->id, 'token_hash' => hash('sha256', $token), 'code_hash' => hash('sha256', $user->id.':'.$code),
                 'expires_at' => now()->addSeconds(self::RESET_TTL),
             ]);
@@ -240,7 +247,10 @@ class AuthController extends Controller
                 .'Если вы не просили сброс, просто проигнорируйте это письмо — пароль останется прежним.';
             try {
                 Mail::raw($body, fn ($m) => $m->to($user->email)->from(self::mailFrom())->subject("Код для нового пароля: $code"));
-            } catch (\Throwable $e) { // пароль и адрес сервера в журнал не пишем
+                // в лимит идут только ушедшие письма: сбой почты не должен лишать человека попыток
+                RateLimit::hit('forgot:email', $email);
+            } catch (\Throwable $e) { // пароль почты в журнал не попадает
+                $reset->delete();
                 Log::warning('mail send failed: '.MailDiagnosis::explain($e));
             }
         }

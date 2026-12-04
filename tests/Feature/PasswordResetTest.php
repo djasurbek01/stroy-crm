@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Models\PasswordReset;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Mail\SentMessage;
@@ -85,6 +86,22 @@ class PasswordResetTest extends TestCase
         }
         $this->postJson('/api/v1/auth/reset-code', ['email' => 'foreman@example.com', 'code' => $code, 'password' => 'new-pass-456', 'device_name' => 'Т'])
             ->assertStatus(400)->assertExactJson(['detail' => 'bad_reset_code']);
+    }
+
+    public function test_failed_sending_does_not_use_up_the_hourly_limit(): void
+    {
+        // почта сломана: соединиться не с чем
+        config(['mail.mailers.broken' => ['transport' => 'smtp', 'host' => '127.0.0.1', 'port' => 1, 'timeout' => 2], 'mail.default' => 'broken']);
+        for ($i = 0; $i < 3; $i++) {
+            $this->postJson('/api/v1/auth/forgot', ['email' => 'foreman@example.com'])->assertStatus(202);
+        }
+        $this->assertSame(0, PasswordReset::where('user_id', $this->foreman->id)->count(), 'неотправленные коды не хранятся');
+
+        // почту починили — письмо уходит сразу, без ожидания часа
+        app('mail.manager')->purge('broken');
+        config(['mail.default' => 'test']);
+        $this->postJson('/api/v1/auth/forgot', ['email' => 'foreman@example.com'])->assertStatus(202);
+        $this->assertNotEmpty($this->lastCode());
     }
 
     public function test_unknown_email_gets_the_same_answer_and_no_letter(): void
