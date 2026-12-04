@@ -7,7 +7,6 @@
 <title>Код подтверждения</title>
 </head>
 <body style="margin:0;padding:0;background:#f4f1ec;font-family:-apple-system,'Segoe UI',Roboto,Arial,sans-serif;color:#1f2937;">
-<div style="display:none;max-height:0;overflow:hidden;">Ваш код подтверждения: {{ $code }}. Действителен 1 час.</div>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f4f1ec;">
 <tr><td align="center" style="padding:32px 16px;">
     <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:480px;background:#ffffff;border-radius:16px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,0.06);">

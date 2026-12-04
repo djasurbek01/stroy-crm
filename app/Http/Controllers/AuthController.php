@@ -245,7 +245,7 @@ class AuthController extends Controller
             $views = ['html' => 'mail.reset-code', 'text' => 'mail.reset-code-text'];
             try {
                 Mail::send($views, ['name' => $user->name, 'code' => $code],
-                    fn ($m) => $m->to($user->email)->from(self::mailFrom(), 'Стройка')->subject("Код подтверждения: $code"));
+                    fn ($m) => $m->to($user->email)->from(self::mailFrom())->subject('Восстановление доступа к «Стройке»'));
                 // в лимит идут только ушедшие письма: сбой почты не должен лишать человека попыток
                 RateLimit::hit('forgot:email', $email);
             } catch (\Throwable $e) { // пароль почты в журнал не попадает
