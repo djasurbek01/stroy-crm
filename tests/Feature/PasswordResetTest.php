@@ -56,6 +56,8 @@ class PasswordResetTest extends TestCase
         $this->assertSame('foreman@example.com', $mail->getTo()[0]->getAddress());
         // в письме только код, без ссылок: письма со ссылкой на сброс почтовые фильтры режут как фишинг
         $this->assertStringNotContainsString('http', $mail->getTextBody());
+        $this->assertStringContainsString('Олег Прораб', $mail->getHtmlBody());
+        $this->assertStringNotContainsString('http', $mail->getHtmlBody());
         $code = $this->lastCode();
 
         $this->postJson('/api/v1/auth/reset-code', ['email' => 'foreman@example.com', 'code' => $code, 'password' => 'new-pass-456', 'device_name' => 'Телефон'])

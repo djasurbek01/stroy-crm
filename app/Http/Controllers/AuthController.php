@@ -241,13 +241,11 @@ class AuthController extends Controller
                 'expires_at' => now()->addSeconds(self::RESET_TTL),
             ]);
             // Только код, без ссылок: письмо «пароль + ссылка с токеном» почтовые фильтры (Яндекс) отклоняют как фишинг.
-            $body = "Здравствуйте, {$user->name}!\n\n"
-                ."Ваш код подтверждения: $code\n\n"
-                ."Введите его на экране восстановления доступа в приложении «Стройка» или на сайте. Код действителен 1 час.\n\n"
-                ."Если вы не запрашивали код, просто проигнорируйте это письмо.\n\n"
-                .'Команда «Стройка»';
+            // HTML-версия для красоты и текстовая рядом: письма без текстовой части чаще попадают в спам
+            $views = ['html' => 'mail.reset-code', 'text' => 'mail.reset-code-text'];
             try {
-                Mail::raw($body, fn ($m) => $m->to($user->email)->from(self::mailFrom())->subject("Код подтверждения: $code"));
+                Mail::send($views, ['name' => $user->name, 'code' => $code],
+                    fn ($m) => $m->to($user->email)->from(self::mailFrom(), 'Стройка')->subject("Код подтверждения: $code"));
                 // в лимит идут только ушедшие письма: сбой почты не должен лишать человека попыток
                 RateLimit::hit('forgot:email', $email);
             } catch (\Throwable $e) { // пароль почты в журнал не попадает
