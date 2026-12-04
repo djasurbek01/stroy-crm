@@ -7,6 +7,7 @@ use App\Models\PasswordReset;
 use App\Models\User;
 use App\Support\ApiError;
 use App\Support\Audit;
+use App\Support\MailDiagnosis;
 use App\Support\Perm;
 use App\Support\RateLimit;
 use Illuminate\Http\Request;
@@ -240,7 +241,7 @@ class AuthController extends Controller
             try {
                 Mail::raw($body, fn ($m) => $m->to($user->email)->from(self::mailFrom())->subject("Код для нового пароля: $code"));
             } catch (\Throwable $e) { // пароль и адрес сервера в журнал не пишем
-                Log::warning('mail send failed: '.class_basename($e));
+                Log::warning('mail send failed: '.MailDiagnosis::explain($e));
             }
         }
 
